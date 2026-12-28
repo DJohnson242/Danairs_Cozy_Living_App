@@ -4,20 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B4F50">
-  <meta name="description" content="Explore coastal essentials, digital products and a touch of the Bahamas at Danair's Cozy Living.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="2000x2000" href="Untitled%20design.png">
-  <link rel="apple-touch-icon" href="Untitled%20design.png">
-  <link rel="stylesheet" href="styles.css">
-  <title>Danair's Cozy Living | Shop</title>
+  <meta name="description" content="Relaxed coastal living, thoughtful finds and digital products from Danair's Cozy Living, rooted in the Bahamas.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./Untitled%20design.png">
+  <link rel="apple-touch-icon" href="./Untitled%20design.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Danair's Cozy Living | Coastal Living, Brought Home</title>
 </head>
 <body id="top">
   <header class="site-header">
-    <a class="header-icon search-link" href="#coastal" aria-label="Find coastal essentials">
+    <a class="header-icon search-link" href="#store" aria-label="Explore the store">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
     </a>
 
-    <a class="brand" href="#top" aria-label="Danair's Cozy Living">
+    <a class="brand" href="#home" aria-label="Danair's Cozy Living home">
       <span class="brand-script">Danair's</span>
       <span class="brand-name">Cozy Living</span>
       <span class="brand-tagline">COASTAL LIVING, BROUGHT HOME</span>
@@ -28,7 +30,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </summary>
       <nav class="menu-panel" aria-label="Main navigation">
-        <a href="#top">Store</a>
+        <a href="#home">Home</a>
+        <a href="#store">Shop</a>
         <a href="#coastal">Coastal essentials</a>
         <a href="#digital">Digital products</a>
         <a href="#bahamas">A touch of the Bahamas</a>
@@ -37,43 +40,80 @@
     </details>
   </header>
 
-  <main id="home">
-    <div class="shop-banner" aria-label="Shop our coastal collection">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-      <span>Shop Our Coastal Collection</span>
-    </div>
+  <main>
+    <section class="home-screen" id="home" aria-labelledby="welcome-title">
+      <div class="home-hero-image" role="img" aria-label="Coastal décor details inspired by the sea"></div>
+      <div class="home-intro">
+        <h1 id="welcome-title">Welcome to your coastal escape.</h1>
+        <p class="mist-pill">Ocean Mist — soft misty yellow</p>
+        <p class="home-description">Discover relaxed coastal living, thoughtful finds and little touches of the ocean.</p>
+        <a class="home-button" href="#store">Explore the Collection <span aria-hidden="true">→</span></a>
+      </div>
 
-    <section class="store-section" id="coastal" aria-labelledby="coastal-title">
-      <h1 id="coastal-title">Coastal Essentials</h1>
-      <p class="section-subtitle">Bring the beach home with timeless coastal décor.</p>
-      <div class="photo-panel coastal-photo" role="img" aria-label="Coastal décor with a starfish, seashells, blue glass, coral and a woven planter by the ocean"></div>
-      <a class="primary-button" href="#collection-note">Shop Coastal Essentials <span aria-hidden="true">→</span></a>
+      <section class="explore-world" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore Our World</h2>
+        <p class="home-section-subtitle">Coastal Essentials · Digital Products</p>
+        <div class="collection-tiles">
+          <a class="collection-tile" href="#coastal">
+            <span class="tile-image tile-coastal" role="img" aria-label="Shells and coastal home décor"></span>
+            <span class="tile-label">Coastal Essentials</span>
+          </a>
+          <a class="collection-tile" href="#digital">
+            <span class="tile-image tile-digital" role="img" aria-label="A coastal-themed planner and stationery"></span>
+            <span class="tile-label">Digital Products</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-bahamas" aria-labelledby="home-bahamas-title">
+        <h2 id="home-bahamas-title">A Touch of the Bahamas</h2>
+        <p class="home-section-subtitle">A little Bahamian flavour, woven into the coastal lifestyle.</p>
+        <a class="bahamas-home-image" href="#bahamas" aria-label="Explore the Bahamas collection"></a>
+      </section>
+
+      <div class="quote-panel">
+        <p>Life goes better with sandy toes.</p>
+        <div class="signature"><span></span>Danair's Cozy Living<span></span></div>
+      </div>
     </section>
 
-    <section class="store-section" id="digital" aria-labelledby="digital-title">
-      <h2 id="digital-title">Digital Products</h2>
-      <p class="section-subtitle">Plan, create and be inspired.</p>
-      <div class="photo-panel digital-photo" role="img" aria-label="Danair's 2027 planner with a pen, flowers and soft coastal blue details"></div>
-      <a class="primary-button" href="#collection-note">Browse Digital Products <span aria-hidden="true">→</span></a>
-    </section>
+    <section class="store-screen" id="store" aria-labelledby="store-title">
+      <div class="shop-banner" id="store-title" aria-label="Shop our coastal collection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span>Shop Our Coastal Collection</span>
+      </div>
 
-    <section class="store-section bahamas-section" id="bahamas" aria-labelledby="bahamas-title">
-      <h2 id="bahamas-title">A Touch of the Bahamas</h2>
-      <p class="section-subtitle">A little Bahamian flavour, woven into the coastal lifestyle.</p>
-      <div class="photo-panel bahamas-photo" role="img" aria-label="White sandy Bahamian beach, turquoise water and palm trees"></div>
-      <a class="primary-button" href="#collection-note">Explore Bahamas Collection <span aria-hidden="true">→</span></a>
+      <section class="store-section" id="coastal" aria-labelledby="coastal-title">
+        <h2 id="coastal-title">Coastal Essentials</h2>
+        <p class="section-subtitle">Bring the beach home with timeless coastal décor.</p>
+        <div class="photo-panel coastal-photo" role="img" aria-label="Coastal décor with a starfish, seashells, blue glass, coral and a woven planter"></div>
+        <a class="primary-button" href="#collection-note">Shop Coastal Essentials <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="store-section" id="digital" aria-labelledby="digital-title">
+        <h2 id="digital-title">Digital Products</h2>
+        <p class="section-subtitle">Plan, create and be inspired.</p>
+        <div class="photo-panel digital-photo" role="img" aria-label="A 2027 planner with a pen, flowers and soft coastal blue details"></div>
+        <a class="primary-button" href="#collection-note">Browse Digital Products <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="store-section bahamas-section" id="bahamas" aria-labelledby="bahamas-title">
+        <h2 id="bahamas-title">A Touch of the Bahamas</h2>
+        <p class="section-subtitle">A little Bahamian flavour, woven into the coastal lifestyle.</p>
+        <div class="photo-panel bahamas-photo" role="img" aria-label="White sandy Bahamian beach, turquoise water and palm trees"></div>
+        <a class="primary-button" href="#collection-note">Explore Bahamas Collection <span aria-hidden="true">→</span></a>
+      </section>
+      <p class="collection-note" id="collection-note">Our collections are being prepared. Product links and secure checkout will be connected when they are ready.</p>
     </section>
   </main>
 
-  <p class="collection-note" id="collection-note">Our collections are being prepared. Product links and checkout will be connected when they are ready.</p>
-
   <nav class="bottom-nav" aria-label="Bottom navigation">
-    <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path></svg><span>Home</span></a>
-    <a href="#coastal" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>Shop</span></a>
+    <a href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path></svg><span>Home</span></a>
+    <a href="#store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>Shop</span></a>
     <a href="#digital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></svg><span>Digital</span></a>
     <a href="mailto:danairscozyliving@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><span>Contact</span></a>
   </nav>
 
-  <script src="app.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
