@@ -1,11 +1,10 @@
-const CACHE_NAME = "danairs-cozy-living-shell-v4";
+const CACHE_NAME = "danairs-cozy-living-shell-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./app-icon.svg",
   "./Untitled%20design.png",
   "./assets/store-scenes.jpg"
 ];
@@ -21,7 +20,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key.startsWith("danairs-cozy-living-shell-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
     )
   );
