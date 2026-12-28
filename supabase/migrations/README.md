@@ -12,11 +12,11 @@ This directory stores the version-controlled SQL migration files for the Danair'
 
 ## Applied database history
 
-The Supabase project currently reports these applied migrations:
+The Supabase project reports these four applied migrations, and the matching original SQL files are stored in this directory:
 
-1. `20261228155620_core_database_foundation` — original SQL file not yet recovered.
-2. `20261228155801_customer_account_profile_automation` — original SQL file not yet recovered.
-3. `20261228160957_secure_rls_auto_enable_function_permissions` — SQL file is stored in this directory.
-4. `20261228161453_restrict_profile_updates_and_manage_updated_at` — SQL file is stored in this directory.
+1. `20261228155620_core_database_foundation` — original SQL recovered from the verified Supabase migration history.
+2. `20261228155801_customer_account_profile_automation` — original SQL recovered from the verified Supabase migration history.
+3. `20261228160957_secure_rls_auto_enable_function_permissions` — SQL file stored in this directory.
+4. `20261228161453_restrict_profile_updates_and_manage_updated_at` — SQL file stored in this directory.
 
-The first two migrations must be recovered from their verified original SQL before their files are added. Do not recreate them from memory or treat this README as a substitute for the SQL files.
+All four migration files are present in version control. The first two files were restored using their exact original SQL statements from Supabase's migration history. These migrations are already applied to the database; do not run them again.
