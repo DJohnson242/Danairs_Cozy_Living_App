@@ -6,15 +6,30 @@ A mobile-first coastal shopping experience for **Danair's Cozy Living**, planned
 
 The website and app are intended to share one central store system. Shopify may be used temporarily or as an optional service, but it is not the required long-term foundation.
 
-The visual direction is calm, simple, relaxed, and coastal. The approved design reference and proportions remain the source of truth. The current repository files are the initial frontend foundation; do not redesign the approved layout or replace completed core files without the owner's approval.
+The visual direction is calm, simple, relaxed, and coastal. The approved Home and Store reference images are the source of truth for layout and proportions. Use the exact brand name **Danair's Cozy Living** and do not add “242” to customer-facing brand names or copy.
 
-Brand palette references:
+Brand palette:
 - Deep teal: `#0B4F50`
 - Pale blue: `#E3F4FC`
-- Soft white and sand-inspired neutrals
-- Store collection buttons: misty yellow `#FFF8D9` with dark ocean-blue text `#174A70`
+- Misty yellow: `#FFF8D9`
+- Dark ocean blue: `#174A70`
 
-Use the exact brand name **Danair's Cozy Living**. Do not add “242” to customer-facing brand names or copy.
+## Current build
+
+The repository now contains coded Home and Store screens, a responsive coastal layout, bottom navigation, the uploaded brand image, a PWA manifest, and a service worker.
+
+The Home screen includes:
+- Coastal welcome hero and collection call-to-action.
+- Two side-by-side collection cards.
+- A Touch of the Bahamas section.
+- The “Life goes better with sandy toes” brand message.
+
+The Store screen includes:
+- Coastal Essentials.
+- Digital Products.
+- A Touch of the Bahamas.
+
+The current Home hero uses an existing coastal-scene image crop as a temporary visual. It still needs the exact approved porch/deck hero image from the Home master reference before visual sign-off.
 
 ## Planned customer experience
 
@@ -25,31 +40,18 @@ Use the exact brand name **Danair's Cozy Living**. Do not add “242” to custo
 - Purchase and redeem e-gift cards.
 - Complete purchases through a secure checkout integrated with the store.
 - Access order information and purchased digital products through protected customer access.
-- Receive clear support and delivery information.
 
 These are project requirements, not claims that the features are already implemented.
 
-## Current repository status
+## Current limitations
 
-The initial frontend foundation is in place:
-- `index.html`
-- `styles.css`
-- `app.js`
-- `manifest.webmanifest`
-- `service-worker.js`
+This is a frontend/PWA preview. Live product management, customer accounts, newsletter processing, gift-card balances, checkout, payment processing, order management, supplier fulfillment, and protected digital delivery are not connected yet.
 
-The storefront is currently a preview. Live product management, customer accounts, newsletter processing, gift-card balances, checkout, payment processing, order management, supplier fulfillment, and protected digital delivery are not connected yet.
+The PWA also still requires an HTTPS deployment and real-device installation, offline, and layout testing.
 
 ## Intended independent store architecture
 
-The planned system has one central backend shared by the website and app. It will eventually manage:
-- Product catalogue and pricing.
-- Customer accounts and access.
-- Cart, checkout, payments, and orders.
-- E-gift card codes, balances, and redemption.
-- Secure digital-product and audiobook access.
-- Supplier and fulfillment records.
-- Email subscription preferences and transactional messages.
+The planned system has one central backend shared by the website and app. It will eventually manage product catalogue and pricing, customer accounts, cart, checkout, payments, orders, e-gift cards, protected digital products, supplier fulfillment, and email subscription preferences.
 
 The implementation must use trusted backend services for privileged operations. Payment details must be handled by an eligible, approved payment provider; this app must not collect or store card numbers.
 
@@ -60,9 +62,16 @@ See:
 - [Project Status and Finish Checklist](docs/PROJECT_STATUS_AND_FINISH_CHECKLIST.md)
 - [Optional Shopify Reference](docs/SHOPIFY_INTEGRATION_PLAN.md)
 
-## Run locally
+## Publish with GitHub Pages
 
-Open `index.html` for a basic preview. For service-worker, offline, and install behavior, serve the repository over HTTPS or use a local development server.
+1. Open the repository on GitHub.
+2. Open **Settings** → **Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then save.
+5. Wait for GitHub Pages to provide the HTTPS site address.
+6. Open that address on a phone and test the app before sharing it.
+
+If GitHub Pages is unavailable for the repository, choose another HTTPS host that can serve the repository's static files.
 
 ## Security principles
 
@@ -81,7 +90,3 @@ Open `index.html` for a basic preview. For service-worker, offline, and install 
 4. Build customer accounts, catalogue, checkout, orders, and gift cards.
 5. Add secure digital delivery, audiobook access, email subscriptions, and supplier workflows.
 6. Test the complete customer journey before launch.
-
-## Ownership and decisions
-
-Brand, layout, product-category, and business decisions require the owner's approval. Do not change the approved design, edit completed core files, publish a live store, connect payment services, or activate customer data collection without explicit approval.
