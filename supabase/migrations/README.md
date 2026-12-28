@@ -1,0 +1,20 @@
+# Supabase Migrations
+
+This directory stores the version-controlled SQL migration files for the Danair's Cozy Living App database.
+
+## Rules
+
+- Use timestamped migration filenames, for example `YYYYMMDDHHMMSS_description.sql`.
+- Keep each migration focused and safe to apply in order.
+- Commit every migration to GitHub so the database schema can be reproduced.
+- Do not add Supabase secret keys, passwords, or other credentials.
+- Do not edit or rewrite an already-applied migration. Create a new migration for later changes.
+
+## Current database history
+
+The Supabase project currently reports these applied migrations:
+
+- `20261228155620_core_database_foundation`
+- `20261228155801_customer_account_profile_automation`
+
+The corresponding SQL files still need to be added here from their verified original migration contents. Do not recreate them from memory or use this README as a substitute for the SQL files.
