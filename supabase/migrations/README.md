@@ -17,5 +17,6 @@ The Supabase project currently reports these applied migrations:
 1. `20261228155620_core_database_foundation` — original SQL file not yet recovered.
 2. `20261228155801_customer_account_profile_automation` — original SQL file not yet recovered.
 3. `20261228160957_secure_rls_auto_enable_function_permissions` — SQL file is stored in this directory.
+4. `20261228161453_restrict_profile_updates_and_manage_updated_at` — SQL file is stored in this directory.
 
 The first two migrations must be recovered from their verified original SQL before their files are added. Do not recreate them from memory or treat this README as a substitute for the SQL files.
