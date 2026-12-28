@@ -2,69 +2,96 @@
 
 ## 1. Purpose
 
-Create a simple, mobile-first shopping companion for Danair's Cozy Living. The app should make coastal products and digital downloads easy to discover while keeping the customer journey clear and trustworthy.
+Create a simple, mobile-first shopping experience for Danair's Cozy Living. The website and installable app should share one central store system and present the brand's approved coastal collections and digital products clearly.
 
-This is a planning document. Requirements may be refined before implementation.
+This document records planned requirements. It does not mean the features are already implemented.
 
 ## 2. Brand and experience
 
 - Use the exact brand name **Danair's Cozy Living**.
 - Keep the experience coastal, calm, welcoming, and uncomplicated.
-- Use deep teal (`#0B4F50`), pale blue (`#E3F4FC`), white, and sand-inspired neutrals.
-- Avoid unrelated product categories and avoid using “242” in customer-facing brand text.
-- Design for small phone screens first, then adapt to larger screens.
+- Preserve the approved Home master layout and the agreed Store layout, proportions, spacing, and colours.
+- Use the established coastal palette, including deep teal `#0B4F50`, pale blue `#E3F4FC`, misty yellow `#FFF8D9`, and dark ocean blue `#174A70`.
+- Do not add “242” to customer-facing brand text.
+- Do not add, remove, rename, or reorganize approved collections without the owner's approval.
+- Design for phone screens first, then adapt to larger screens.
 
-## 3. Customer-facing areas
+## 3. Approved collection direction
 
-### Home
-- Introduce the brand and its coastal-living focus.
-- Provide clear paths to shop physical products and digital products.
-- Display only real, available collections once connected to a product source.
+The store is intended to include:
+- Coastal home décor.
+- Beach accessories.
+- Bahamian Flavoured.
+- Calendars and planners.
+- Wedding and party invitations.
+- Printable books and audiobooks.
+- Other approved digital downloads.
+- E-gift cards.
 
-### Product discovery
-- Browse coastal home décor and accessories.
-- Browse digital calendars, planners, invitations, printable books, and other approved downloads.
-- Search and filter products when the catalog supports it.
-- Show accurate titles, descriptions, prices, availability, and product images.
+Only show collections and products when there is real content to display. Do not make empty or duplicate collection cards.
 
-### Product details
-- Show the product's key information and format.
-- Make delivery or download terms clear before purchase.
+## 4. Customer features
+
+### Customer accounts
+- Allow customers to register, sign in, recover access, and securely view their own account information.
+- Require server-side authorization for customer-specific information.
+
+### Email subscription
+- Provide an email signup for customers who choose to subscribe.
+- Record consent and provide a clear unsubscribe route.
+- Do not collect or send marketing email without appropriate consent.
+
+### E-gift cards
+- Allow customers to choose an available gift-card amount and purchase an e-gift card.
+- Generate unique codes and maintain balances securely on the backend.
+- Allow valid balances to be redeemed during checkout.
+- Prevent guessing, reuse, or unauthorized alteration of codes and balances.
+
+### Product discovery and details
+- Browse approved physical and digital collections.
+- Search and filter when the catalogue supports it.
+- Show accurate titles, descriptions, prices, availability, images, formats, and delivery terms.
 - Do not display placeholder prices as real prices.
 
 ### Checkout and orders
-- Send customers through a secure, approved checkout.
-- Show order status only from a trusted commerce source.
-- Provide digital files only to customers authorized to access them.
+- Provide a secure checkout integrated with the store experience.
+- Use an eligible payment provider's approved processing flow.
+- Show order status only from a trusted source.
+- Do not store payment-card details in the app.
 
-### Customer support
-- Provide a clear contact route and realistic response expectations.
-- Do not promise services or delivery timelines that have not been confirmed.
+### Digital products and audiobooks
+- Deliver purchased files only to authorized customers.
+- Provide the planned audiobook listening/access experience for purchased titles.
+- Protect downloads and listening access with server-side authorization.
 
-## 4. Initial release scope
+### Physical products and supplier fulfillment
+- Support the approved coastal physical-product catalogue.
+- Begin with a clearly managed manual supplier workflow if supplier automation is not yet available.
+- Automate supplier ordering only after a reliable supplier integration is selected and tested.
+- Do not promise shipping destinations or delivery dates until they are confirmed.
 
-The first milestone is a responsive storefront prototype and project foundation. It does not include live payments, customer authentication, order synchronization, or protected downloads.
+## 5. Shared website and app system
 
-## 5. Future integration requirements
+The website and PWA should use one central backend, catalogue, customer system, order system, and business rules. They should not become two separate stores with conflicting product or customer records.
 
-- Shopify should be the intended source of truth for products, prices, inventory, and orders if the owner approves the connection.
-- Prefer Shopify Storefront APIs for public storefront data.
-- Keep Admin API credentials and privileged operations on a secure server.
-- Use Shopify-hosted checkout or another approved provider flow.
-- Confirm how digital files will be delivered and protected before implementation.
+## 6. Initial release versus future implementation
 
-## 6. Accessibility and quality
+The current repository is the frontend/PWA foundation and preview. It does not yet include live catalogue management, customer authentication, newsletter processing, gift-card accounting, payment processing, order management, supplier integration, or protected digital delivery.
+
+## 7. Accessibility and quality
 
 - Use semantic HTML and descriptive labels.
 - Support keyboard navigation and visible focus.
 - Maintain readable contrast and scalable text.
-- Provide useful empty, loading, and error states.
+- Provide useful empty, loading, success, and error states.
 - Test on common mobile screen sizes and browsers.
+- Never represent a feature as operational until its full customer journey has been tested.
 
-## 7. Acceptance criteria
+## 8. Acceptance criteria
 
-- The storefront is usable on a phone without horizontal scrolling.
-- Navigation labels clearly distinguish physical and digital products.
-- Sample content is visibly identified as illustrative until live data is connected.
-- No secrets or customer data are stored in frontend files.
-- Unimplemented functions are not presented as working features.
+- The storefront follows the approved layout and remains usable on a phone without horizontal scrolling.
+- Collection labels and groupings match the owner's approved decisions.
+- Sample content is clearly identified as a preview until live data is connected.
+- Customer information and payment operations are protected by trusted backend services.
+- Website and app use the same central store data.
+- No secrets or customer data are stored in frontend files or committed to GitHub.
