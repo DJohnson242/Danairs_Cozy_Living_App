@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6FAEDB">
-  <meta name="description" content="Explore coastal home essentials and digital products from Danair's Cozy Living, inspired by the world's coastlines and rooted in the Bahamas.">
+  <meta name="theme-color" content="#36A9E8">
+  <meta name="description" content="Explore coastal essentials, digital products and a touch of the Bahamas at Danair's Cozy Living.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="2000x2000" href="Untitled%20design.png">
   <link rel="apple-touch-icon" href="Untitled%20design.png">
   <link rel="stylesheet" href="styles.css">
-  <title>Danair's Cozy Living | Store</title>
+  <title>Danair's Cozy Living | Shop</title>
 </head>
-<body>
+<body id="top">
   <header class="site-header">
-    <a class="header-icon search-link" href="#collections" aria-label="Browse collections">
+    <a class="header-icon search-link" href="#coastal" aria-label="Find coastal essentials">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
     </a>
 
-    <a class="brand" href="#home" aria-label="Danair's Cozy Living home">
+    <a class="brand" href="#top" aria-label="Danair's Cozy Living">
       <span class="brand-script">Danair's</span>
       <span class="brand-name">Cozy Living</span>
+      <span class="brand-tagline">COASTAL LIVING, BROUGHT HOME</span>
     </a>
 
     <details class="menu-control">
@@ -27,124 +28,50 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </summary>
       <nav class="menu-panel" aria-label="Main navigation">
-        <a href="#home">Store home</a>
-        <a href="#collections">Collections</a>
+        <a href="#top">Store</a>
+        <a href="#coastal">Coastal essentials</a>
         <a href="#digital">Digital products</a>
-        <a href="#about">Our feel</a>
+        <a href="#bahamas">A touch of the Bahamas</a>
+        <a href="mailto:danairscozyliving@gmail.com">Contact</a>
       </nav>
     </details>
   </header>
 
   <main id="home">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image"
-        src="https://cdn.shopify.com/s/files/1/0757/1465/8371/files/touches-beyond-the-ocean-homepage-hero_05bff149-d8f8-43c0-b5b4-8336803b80f1.webp?v=1795914040"
-        alt="Bright coastal living room with soft blue accents and a relaxed seaside feeling"
-        loading="eager" fetchpriority="high">
-      <div class="hero-panel">
-        <p class="eyebrow">A little coastal calm</p>
-        <h1 id="hero-title">Coastal living, brought home.</h1>
-        <p>Relaxed coastal finds and thoughtful digital creations, inspired by the world's coastlines and rooted in the Bahamas.</p>
-        <a class="button" href="#collections">Explore the collections</a>
-      </div>
+    <div class="shop-banner" aria-label="Shop our coastal collection">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+      <span>Shop Our Coastal Collection</span>
+    </div>
+
+    <section class="store-section" id="coastal" aria-labelledby="coastal-title">
+      <h1 id="coastal-title">Coastal Essentials</h1>
+      <p class="section-subtitle">Bring the beach home with timeless coastal décor.</p>
+      <div class="photo-panel coastal-photo" role="img" aria-label="Coastal décor with a starfish, seashells, blue glass, coral and a woven planter by the ocean"></div>
+      <a class="primary-button" href="#collection-note">Shop Coastal Essentials <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="intro" id="collections" aria-labelledby="collections-title">
-      <p class="eyebrow">Find your coastal feel</p>
-      <h2 id="collections-title">Explore our collections</h2>
-      <p class="section-description">A comfortable blend of coastal essentials and digital products, thoughtfully brought together.</p>
-
-      <div class="filter-bar" role="group" aria-label="Filter collections">
-        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All collections</button>
-        <button class="filter-button" type="button" data-filter="physical" aria-pressed="false">Coastal essentials</button>
-        <button class="filter-button" type="button" data-filter="digital" aria-pressed="false">Digital products</button>
-      </div>
-
-      <div class="collection-grid" id="collection-grid">
-        <article class="collection-card" data-type="physical">
-          <div class="collection-art decor-art" aria-hidden="true"><span>Coastal home</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">Coastal essentials</p>
-            <h3>Coastal home décor</h3>
-            <p>Relaxed touches to bring a little seaside feeling into your space.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="collection-card" data-type="physical">
-          <div class="collection-art beach-art" aria-hidden="true"><span>Beach days</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">Coastal essentials</p>
-            <h3>Beach accessories</h3>
-            <p>Easygoing accessories for sunny days and coastal getaways.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="collection-card" data-type="physical">
-          <div class="collection-art bahamas-art" aria-hidden="true"><span>Bahamian Flavoured</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">A touch of home</p>
-            <h3>Bahamian Flavoured</h3>
-            <p>A special collection celebrating the colour and feeling of the islands.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="collection-card" data-type="digital" id="digital">
-          <div class="collection-art planner-art" aria-hidden="true"><span>Plan your days</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">Digital products</p>
-            <h3>Calendars &amp; planners</h3>
-            <p>Thoughtful pages to organise your days, goals, and plans.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="collection-card" data-type="digital">
-          <div class="collection-art invite-art" aria-hidden="true"><span>Celebrate</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">Digital products</p>
-            <h3>Wedding &amp; party invitations</h3>
-            <p>Digital designs for gatherings, milestones, and special moments.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="collection-card" data-type="digital">
-          <div class="collection-art book-art" aria-hidden="true"><span>Read &amp; listen</span></div>
-          <div class="collection-copy">
-            <p class="card-kicker">Digital products</p>
-            <h3>Printable &amp; audio books</h3>
-            <p>Digital reading and listening experiences to enjoy at your own pace.</p>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-      </div>
-
-      <p class="notice" id="collection-status" aria-live="polite">Showing all 6 collection previews. Products and checkout are not connected yet.</p>
+    <section class="store-section" id="digital" aria-labelledby="digital-title">
+      <h2 id="digital-title">Digital Products</h2>
+      <p class="section-subtitle">Plan, create and be inspired.</p>
+      <div class="photo-panel digital-photo" role="img" aria-label="Danair's 2027 planner with a pen, flowers and soft coastal blue details"></div>
+      <a class="primary-button" href="#collection-note">Browse Digital Products <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">The feeling behind the brand</p>
-      <h2 id="about-title">Relaxed, comfortable, coastal.</h2>
-      <p>Danair's Cozy Living is about making everyday life feel a little easier and more comfortable, with a touch of the coast.</p>
+    <section class="store-section bahamas-section" id="bahamas" aria-labelledby="bahamas-title">
+      <h2 id="bahamas-title">A Touch of the Bahamas</h2>
+      <p class="section-subtitle">A little Bahamian flavour, woven into the coastal lifestyle.</p>
+      <div class="photo-panel bahamas-photo" role="img" aria-label="White sandy Bahamian beach, turquoise water and palm trees"></div>
+      <a class="primary-button" href="#collection-note">Explore Bahamas Collection <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#home">
-      <span class="brand-script">Danair's</span>
-      <span class="brand-name">Cozy Living</span>
-    </a>
-    <p>Coastal living, brought home.</p>
-    <small>© <span id="year"></span> Danair's Cozy Living</small>
-  </footer>
+  <p class="collection-note" id="collection-note">Our collections are being prepared. Product links and checkout will be connected when they are ready.</p>
 
   <nav class="bottom-nav" aria-label="Bottom navigation">
-    <a href="#home"><span class="nav-symbol" aria-hidden="true">⌂</span><span>Home</span></a>
-    <a href="#collections" aria-current="page"><span class="nav-symbol" aria-hidden="true">◇</span><span>Store</span></a>
-    <a href="#about"><span class="nav-symbol" aria-hidden="true">♡</span><span>Our feel</span></a>
+    <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path></svg><span>Home</span></a>
+    <a href="#coastal" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>Shop</span></a>
+    <a href="#digital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></svg><span>Digital</span></a>
+    <a href="mailto:danairscozyliving@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><span>Contact</span></a>
   </nav>
 
   <script src="app.js" defer></script>
