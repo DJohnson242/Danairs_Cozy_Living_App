@@ -1,0 +1,9 @@
+{
+  "name": "Danair's Cozy Living",
+  "short_name": "Cozy Living",
+  "description": "A relaxed coastal living shopping experience.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B4F50"
+}
