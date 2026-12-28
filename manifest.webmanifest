@@ -3,7 +3,16 @@
   "short_name": "Cozy Living",
   "description": "A relaxed coastal living shopping experience.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0B4F50"
+  "theme_color": "#0B4F50",
+  "icons": [
+    {
+      "src": "./Untitled%20design.png",
+      "sizes": "2000x2000",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
