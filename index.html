@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B4F50">
+  <meta name="description" content="A relaxed coastal living storefront from Danair's Cozy Living.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Danair's Cozy Living</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Danair's Cozy Living home">Danair's <span>Cozy Living</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#digital">Digital</a>
+      <a href="#about">Our feel</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow">A little coastal calm</p>
+      <h1>Coastal living, brought home.</h1>
+      <p>Fresh, relaxed finds inspired by the world's coastlines and rooted in the Bahamas.</p>
+      <a class="button" href="#shop">Explore the collections</a>
+    </section>
+
+    <section class="intro" id="shop">
+      <p class="eyebrow">Make yourself at home</p>
+      <h2>Easygoing coastal style</h2>
+      <p>Discover simple touches for a more comfortable, laid-back space.</p>
+      <div class="collection-grid">
+        <article class="collection-card">
+          <div class="collection-art decor-art" aria-hidden="true"></div>
+          <h3>Coastal essentials</h3>
+          <p>Home décor and accessories with an easy coastal feel.</p>
+          <span class="coming-soon">Collection preview</span>
+        </article>
+        <article class="collection-card" id="digital">
+          <div class="collection-art digital-art" aria-hidden="true"></div>
+          <h3>Digital coastal products</h3>
+          <p>Calendars, planners, invitations, and printable pieces.</p>
+          <span class="coming-soon">Collection preview</span>
+        </article>
+      </div>
+      <p class="notice">This is an early preview. Products, prices, checkout, accounts, and orders are not connected yet.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">The feeling behind the brand</p>
+      <h2>Relaxed, comfortable, coastal.</h2>
+      <p>Danair's Cozy Living is about making everyday life feel a little easier and more comfortable, with a touch of the coast.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home">Danair's <span>Cozy Living</span></a>
+    <p>Coastal living, brought home.</p>
+    <small>© <span id="year"></span> Danair's Cozy Living</small>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
