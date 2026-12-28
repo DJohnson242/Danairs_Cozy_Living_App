@@ -1,19 +1,13 @@
 {
   "name": "Danair's Cozy Living",
   "short_name": "Cozy Living",
-  "description": "A relaxed coastal living shopping experience.",
+  "description": "A relaxed coastal living shopping experience, rooted in the Bahamas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#E3F4FC",
   "theme_color": "#0B4F50",
   "icons": [
-    {
-      "src": "./app-icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "./Untitled%20design.png",
       "sizes": "2000x2000",
