@@ -692,3 +692,16 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   background: #0B4F50;
   color: #FFFFFF;
 }
+
+
+/* Requested colours for the bottom Bahamas collection and the collection note box. */
+.store-screen .bahamas-section {
+  background: #FFF4CC;
+  border-color: #EADDAF;
+}
+.store-screen .collection-note {
+  background: #DFF1FC;
+  border: 1px solid #C7E3F3;
+  border-radius: 1rem;
+  padding: .9rem 1rem;
+}
