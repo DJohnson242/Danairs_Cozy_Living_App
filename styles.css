@@ -737,3 +737,17 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   background: #FFF4CC;
   color: #174A70;
 }
+
+
+/* User-approved finishing touches: darker header yellow, white Bahamas card, ocean-blue copy. */
+.site-header .brand-tagline {
+  color: #E6B800;
+}
+.store-screen .bahamas-section {
+  background: #FFFFFF;
+  border-color: #E3E7E5;
+  box-shadow: 0 3px 12px rgba(25, 45, 40, .05);
+}
+.store-screen .bahamas-section .section-subtitle {
+  color: #174A70;
+}
