@@ -137,28 +137,15 @@ if (window.danairsSupabase) {
 }
 
 // APPROVED NEWSLETTER POP-UP
-// Shows once per browser session; closing it prevents another interruption that session.
+// One artwork, with the email field and Subscribe action directly on the artwork.
 const newsletterModal = document.querySelector("#newsletter-modal");
 const newsletterClose = document.querySelector("#newsletter-close");
-const newsletterAddEmail = document.querySelector("#newsletter-add-email");
 const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterEmail = document.querySelector("#newsletter-email");
 const newsletterFeedback = document.querySelector("#newsletter-feedback");
 const newsletterSubmit = newsletterForm?.querySelector('button[type="submit"]');
 
 let newsletterAutoCloseTimer;
-
-newsletterAddEmail?.addEventListener("click", () => {
-  if (newsletterAutoCloseTimer) {
-    window.clearTimeout(newsletterAutoCloseTimer);
-    newsletterAutoCloseTimer = null;
-  }
-  if (newsletterForm) {
-    newsletterForm.hidden = false;
-    newsletterEmail?.focus({ preventScroll: true });
-    newsletterForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-});
 
 function closeNewsletterModal() {
   if (newsletterAutoCloseTimer) {
@@ -176,7 +163,7 @@ if (newsletterModal) {
     window.setTimeout(() => {
       if (!newsletterModal.open) {
         newsletterModal.show();
-        newsletterAutoCloseTimer = window.setTimeout(closeNewsletterModal, 10000);
+        newsletterAutoCloseTimer = window.setTimeout(closeNewsletterModal, 30000);
       }
     }, 1800);
   }
@@ -192,8 +179,7 @@ newsletterModal?.addEventListener("cancel", () => {
 
 newsletterForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const emailInput = document.querySelector("#newsletter-email");
-  const email = emailInput?.value.trim().toLowerCase();
+  const email = newsletterEmail?.value.trim().toLowerCase();
   const client = window.danairsSupabase;
 
   if (!email || !client) {
@@ -202,26 +188,22 @@ newsletterForm?.addEventListener("submit", async (event) => {
   }
 
   if (newsletterSubmit) newsletterSubmit.disabled = true;
-  if (newsletterFeedback) newsletterFeedback.textContent = "Adding you to our coastal family…";
 
   try {
     const { error } = await client
       .from("newsletter_subscribers")
-      .insert({ email });
+      .insert({ email, source: "website-newsletter" });
 
-    if (error && error.code === "23505") {
-      if (newsletterFeedback) newsletterFeedback.textContent = "You're already part of our coastal family!";
-      return;
-    }
-    if (error) throw error;
+    if (error && error.code !== "23505") throw error;
 
-    if (newsletterFeedback) newsletterFeedback.textContent = "Thank you! You're part of our coastal family.";
+    if (newsletterFeedback) newsletterFeedback.textContent = "Thank you! 🙂";
+    if (newsletterEmail) newsletterEmail.disabled = true;
     try { sessionStorage.setItem("danairNewsletterDismissed", "yes"); } catch (_) {}
+    if (newsletterAutoCloseTimer) window.clearTimeout(newsletterAutoCloseTimer);
     window.setTimeout(() => newsletterModal?.close(), 1800);
   } catch (error) {
     if (newsletterFeedback) newsletterFeedback.textContent = "We couldn't complete your subscription. Please try again.";
     console.error("Newsletter subscription failed:", error);
-  } finally {
     if (newsletterSubmit) newsletterSubmit.disabled = false;
   }
 });
