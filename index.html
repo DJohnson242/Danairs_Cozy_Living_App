@@ -104,6 +104,26 @@
 
   </main>
 
+<dialog class="newsletter-modal" id="newsletter-modal" aria-labelledby="newsletter-title" aria-describedby="newsletter-description">
+    <div class="newsletter-card">
+      <button class="newsletter-close" id="newsletter-close" type="button" aria-label="Close newsletter sign-up">×</button>
+      <p class="newsletter-script">Stay in the</p>
+      <h2 id="newsletter-title">Coastal Loop</h2>
+      <div class="newsletter-divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <p class="newsletter-description" id="newsletter-description">Subscribe for latest arrivals,<br> coastal living tips and<br> special offers from Danair’s Cozy Living.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label class="newsletter-email-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required>
+        </label>
+        <button class="newsletter-submit" type="submit">Subscribe</button>
+        <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="newsletter-thanks">Thanks for being part of our coastal family!</p>
+      <div class="newsletter-wave" aria-hidden="true"><span></span><span></span></div>
+    </div>
+  </dialog>
+
   <p class="connection-status" id="connection-status" role="status" aria-live="polite">Checking app connection…</p>
 
   <nav class="bottom-nav" aria-label="Bottom navigation">
