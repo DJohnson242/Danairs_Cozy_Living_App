@@ -705,3 +705,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   border-radius: 1rem;
   padding: .9rem 1rem;
 }
+
+
+/* Exact requested finishing touches: yellow palm-framed tagline and black collection titles. */
+.site-header .brand-tagline {
+  color: #FFEB3B;
+}
+.store-screen .store-section#coastal h2,
+.store-screen .store-section#digital h2,
+.store-screen .bahamas-section h2 {
+  color: #000000;
+}
