@@ -265,10 +265,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .home-hero-image {
   width: 100%;
   aspect-ratio: 3.5 / 1;
-  background-image: url("./assets/store-scenes.jpg");
+  background-image: url("./assets/cozy-living-home-hero-1.jpg");
   background-repeat: no-repeat;
-  background-size: 100% 300%;
-  background-position: center top;
+  background-size: cover;
+  background-position: center;
 }
 .home-intro {
   width: min(94%, 900px);
