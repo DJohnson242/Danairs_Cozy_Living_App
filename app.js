@@ -191,11 +191,9 @@ newsletterForm?.addEventListener("submit", async (event) => {
   if (newsletterFeedback) newsletterFeedback.textContent = "Adding you to our coastal family…";
 
   try {
-    const { error } = await client.from("newsletter_subscribers").insert([{
-      email,
-      source: "app_popup",
-      is_subscribed: true
-    }]);
+    const { error } = await client
+      .from("newsletter_subscribers")
+      .insert({ email });
 
     if (error && error.code === "23505") {
       if (newsletterFeedback) newsletterFeedback.textContent = "You're already part of our coastal family!";
