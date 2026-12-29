@@ -55,6 +55,13 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   stroke-linejoin: round;
 }
 .search-link { justify-self: start; }
+.brand-logo {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto .15rem;
+  object-fit: contain;
+}
 .brand {
   display: block;
   min-width: 0;
