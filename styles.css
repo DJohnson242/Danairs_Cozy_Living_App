@@ -570,3 +570,48 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .quote-panel .signature span {
   background: var(--deep-green);
 }
+
+
+/* Clear, visible light-green treatment requested for Coastal Essentials, Digital Products and the sandy-toes quote. */
+:root {
+  --mist-green: #D9EFD8;
+  --deep-green: #315B3B;
+}
+.collection-tile {
+  background: var(--mist-green);
+}
+.collection-tile .tile-label {
+  background: var(--mist-green);
+  color: var(--deep-green);
+}
+.store-section#coastal,
+.store-section#digital {
+  background: var(--mist-green);
+  border-radius: 1rem;
+  padding: .85rem .65rem 1rem;
+  margin-bottom: .9rem;
+}
+.store-section#coastal h2,
+.store-section#digital h2,
+.store-section#coastal .section-subtitle,
+.store-section#digital .section-subtitle,
+.store-section#coastal .collection-blurb,
+.store-section#digital .collection-blurb {
+  color: var(--deep-green);
+}
+.store-section#coastal .primary-button,
+.store-section#digital .primary-button {
+  background: #C8E7C7;
+  color: var(--deep-green);
+}
+.store-section#coastal .collection-blurb::after,
+.store-section#digital .collection-blurb::after {
+  background: var(--deep-green);
+}
+.quote-panel {
+  background: var(--mist-green);
+  color: var(--deep-green);
+}
+.quote-panel .signature span {
+  background: var(--deep-green);
+}
