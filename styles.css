@@ -531,3 +531,42 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     animation: none !important;
   }
 }
+
+
+/* Soft light-green accents for the two collections and sandy-toes quote. */
+:root {
+  --mist-green: #E8F2E6;
+  --deep-green: #41634B;
+}
+.collection-tile {
+  background: var(--mist-green);
+}
+.collection-tiles .tile-image {
+  background-color: #FFFFFF;
+}
+.store-section#coastal,
+.store-section#digital {
+  background: var(--mist-green);
+  border-radius: 1rem;
+  padding: .85rem .65rem 1rem;
+  margin-bottom: .9rem;
+}
+.store-section#coastal h2,
+.store-section#digital h2,
+.store-section#coastal .section-subtitle,
+.store-section#digital .section-subtitle,
+.store-section#coastal .collection-blurb,
+.store-section#digital .collection-blurb {
+  color: var(--deep-green);
+}
+.store-section#coastal .collection-blurb::after,
+.store-section#digital .collection-blurb::after {
+  background: var(--deep-green);
+}
+.quote-panel {
+  background: var(--mist-green);
+  color: var(--deep-green);
+}
+.quote-panel .signature span {
+  background: var(--deep-green);
+}
