@@ -960,3 +960,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .newsletter-email-wrap input { font-size: .98rem; }
   .newsletter-submit { min-height: 56px; font-size: 1.55rem; }
 }
+
+
+/* User-approved spacing: add two layers of space below Explore Our World only. */
+.explore-world h2 {
+  margin-bottom: 1.5rem;
+}
