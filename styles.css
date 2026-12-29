@@ -825,7 +825,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   border-radius: 1.8rem;
   background: transparent;
   color: #174A70;
-  transform: scale(.6);
+  transform: scale(.36);
   transform-origin: bottom center;
   box-shadow: 0 18px 55px rgba(4, 37, 76, .28);
 }
