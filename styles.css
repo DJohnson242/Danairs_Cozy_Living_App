@@ -454,7 +454,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   margin: .35rem auto .8rem;
   padding: .35rem .6rem;
   color: #526D80;
-  font: .72rem/1.4 Arial, sans-serif;
+  font: 14px/1.4 Arial, sans-serif;
   text-align: center;
 }
 .connection-status[data-state="connected"] { color: #276749; }
