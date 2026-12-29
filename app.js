@@ -86,5 +86,37 @@ if (
   });
 }
 // SUPABASE CONNECTION
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+// Reuse the single client created by supabase-client.js.
+// This read-only check confirms the browser can reach the Data API.
+async function verifySupabaseConnection(client) {
+  try {
+    const { error } = await client
+      .from("categories")
+      .select("id")
+      .limit(1);
+
+    if (error) {
+      console.error("Danair's Cozy Living: Supabase check failed:", error.message);
+      return;
+    }
+
+    console.info("Danair's Cozy Living: Supabase Data API connected.");
+  } catch (error) {
+    console.error("Danair's Cozy Living: Supabase connection check failed:", error);
+  }
+}
+
+// Handle either script-loading order without creating a second client.
+if (window.danairsSupabase) {
+  verifySupabaseConnection(window.danairsSupabase);
+} else {
+  window.addEventListener(
+    "danairs:supabase-ready",
+    (event) => {
+      if (event.detail && event.detail.client) {
+        verifySupabaseConnection(event.detail.client);
+      }
+    },
+    { once: true }
+  );
+}
