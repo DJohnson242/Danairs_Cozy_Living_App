@@ -825,7 +825,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   border-radius: 1.8rem;
   background: transparent;
   color: #174A70;
-  transform: scale(.36);
+  transform: scale(.468);
   transform-origin: bottom center;
   box-shadow: 0 18px 55px rgba(4, 37, 76, .28);
 }
@@ -1202,4 +1202,33 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+
+/* Newsletter finishing touches: separate email symbol, white email field, and 30% larger modal. */
+.newsletter-email-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto .45rem;
+  fill: none;
+  stroke: #174A70;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.newsletter-email-wrap {
+  display: block;
+  min-height: 62px;
+  padding: .55rem .9rem;
+  background: #FFFFFF;
+}
+.newsletter-email-wrap input {
+  display: block;
+  min-height: 42px;
+  padding: .45rem .2rem;
+}
+@media (max-width: 420px) {
+  .newsletter-email-icon { width: 34px; height: 34px; margin-bottom: .4rem; }
+  .newsletter-email-wrap { min-height: 54px; padding: .45rem .65rem; }
 }
