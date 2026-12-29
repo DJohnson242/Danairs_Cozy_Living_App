@@ -315,13 +315,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   gap: .7rem;
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(110deg, #39B8EE, #0079C6);
-  color: var(--white);
+  background: var(--mist-yellow);
+  color: var(--ocean-blue);
   text-decoration: none;
   font-size: clamp(1.05rem, 3.6vw, 1.55rem);
   font-weight: 700;
-  box-shadow: 0 3px 9px rgba(23,74,112,.12);
+  box-shadow: 0 3px 9px rgba(23,74,112,.09);
 }
 .home-button span { font-family: Arial, sans-serif; font-size: 1.25em; }
 .explore-world, .home-bahamas {
