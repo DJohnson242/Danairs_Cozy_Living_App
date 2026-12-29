@@ -1429,3 +1429,20 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .egift-link-page .bottom-nav {
   display: none !important;
 }
+
+
+/* User-approved newsletter adjustment: use the existing artwork as the main panel. */
+.newsletter-modal {
+  max-height: min(90dvh, 900px);
+  transform: none;
+  overflow-y: auto;
+}
+.newsletter-card {
+  padding: 0;
+  background: transparent;
+}
+@media (max-width: 420px) {
+  .newsletter-card {
+    padding: 0;
+  }
+}
