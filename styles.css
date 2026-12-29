@@ -497,3 +497,37 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .collection-tiles .tile-digital {
   background-image: url("./assets/89d39efe-9cc5-4434-90cf-e8e6177f1043.png");
 }
+
+
+/* Shop collection descriptions — light motion without changing the approved layout. */
+.collection-blurb {
+  width: min(90%, 620px);
+  margin: .45rem auto .15rem;
+  color: var(--deep-blue);
+  font-size: clamp(.92rem, 3vw, 1.12rem);
+  line-height: 1.4;
+  animation: collection-rise .65s ease-out both;
+}
+.collection-blurb::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin: .55rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sky), var(--mist-yellow), var(--mid-blue));
+  animation: collection-glide 2.8s ease-in-out infinite;
+}
+@keyframes collection-rise {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes collection-glide {
+  0%, 100% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-blurb, .collection-blurb::after {
+    animation: none !important;
+  }
+}
