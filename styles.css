@@ -1309,9 +1309,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   width: 39.2%;
   height: 5.9%;
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 12px;
   background: transparent;
+  color: #174A70;
+  font: 700 14px Arial, sans-serif;
   cursor: pointer;
   pointer-events: auto;
 }
