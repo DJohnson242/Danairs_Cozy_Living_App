@@ -382,10 +382,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   aspect-ratio: 3.8 / 1;
   border-radius: .9rem;
-  background-image: url("./assets/store-scenes.jpg");
+  background-image: url("./assets/6cd768bc-f874-4a22-b8a5-1b2703537d82.png");
   background-repeat: no-repeat;
-  background-size: 100% 300%;
-  background-position: center bottom;
+  background-size: cover;
+  background-position: center;
 }
 .quote-panel {
   width: min(95%, 980px);
