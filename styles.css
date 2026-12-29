@@ -1264,3 +1264,80 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .newsletter-email-icon { width: 34px; height: 34px; margin-bottom: .4rem; }
   .newsletter-email-wrap { min-height: 54px; padding: .45rem .65rem; }
 }
+
+
+/* Newsletter signup controls sit directly on the existing artwork. */
+.newsletter-modal .newsletter-card { padding: 0; }
+.newsletter-modal .newsletter-image-wrap { position: relative; }
+.newsletter-modal .newsletter-form {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.newsletter-modal .newsletter-email-overlay {
+  position: absolute;
+  left: 14%;
+  top: 67%;
+  width: 72%;
+  height: 7.5%;
+  display: block;
+  pointer-events: auto;
+}
+.newsletter-modal .newsletter-email-overlay input {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: .25rem .7rem;
+  border: 1.5px solid #174A70;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255,255,255,.96);
+  color: #174A70;
+  font: 16px Arial, sans-serif;
+  text-align: center;
+}
+.newsletter-modal .newsletter-email-overlay input::placeholder {
+  color: #174A70;
+  opacity: 1;
+}
+.newsletter-modal .newsletter-add-email {
+  position: absolute;
+  left: 30.2%;
+  top: 78.3%;
+  width: 41.8%;
+  height: 6.3%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.newsletter-modal .newsletter-add-email:disabled {
+  cursor: wait;
+}
+.newsletter-modal .newsletter-feedback {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 86%;
+  min-height: 1.4em;
+  margin: 0;
+  color: #174A70;
+  font: 700 16px Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.newsletter-modal .newsletter-close {
+  z-index: 2;
+}
+@media (max-width: 420px) {
+  .newsletter-modal .newsletter-email-overlay input {
+    font-size: 14px;
+  }
+  .newsletter-modal .newsletter-feedback {
+    font-size: 14px;
+  }
+}
