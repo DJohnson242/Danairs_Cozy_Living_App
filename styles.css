@@ -809,3 +809,154 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .home-description {
   color: #0788D0;
 }
+
+
+/* Approved newsletter pop-up: very light yellow panel with ocean-blue lettering. */
+.newsletter-modal {
+  width: min(94vw, 560px);
+  max-width: 560px;
+  max-height: min(92dvh, 900px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 2px solid #174A70;
+  border-radius: 1.8rem;
+  background: transparent;
+  color: #073B78;
+  box-shadow: 0 18px 55px rgba(4, 37, 76, .28);
+}
+.newsletter-modal::backdrop {
+  background: rgba(10, 42, 65, .42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.newsletter-card {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, 2.1rem) clamp(1.1rem, 5vw, 2rem) 1.25rem;
+  background: #FFFBEA;
+  text-align: center;
+}
+.newsletter-close {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #073B78;
+  color: #FFFFFF;
+  font: 2rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.newsletter-script {
+  margin: .1rem 2.3rem -.15rem;
+  color: #073B78;
+  font: italic clamp(2.5rem, 9vw, 4.2rem)/1.05 "Brush Script MT", "Segoe Script", cursive;
+}
+.newsletter-card h2 {
+  margin: 0;
+  color: #073B78;
+  font: 700 clamp(2.5rem, 9vw, 4.3rem)/1.02 Georgia, "Times New Roman", serif;
+}
+.newsletter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin: .7rem 0 .35rem;
+  color: #073B78;
+}
+.newsletter-divider span {
+  height: 3px;
+  flex: 1;
+  border-radius: 99px;
+  background: #073B78;
+}
+.newsletter-divider b { font-size: 2.4rem; line-height: 1; }
+.newsletter-description {
+  margin: .35rem 0 1.15rem;
+  color: #073B78;
+  font: 700 clamp(1.15rem, 4vw, 1.55rem)/1.32 Georgia, "Times New Roman", serif;
+}
+.newsletter-email-wrap {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .55rem .9rem;
+  border: 2px solid #5B9BCB;
+  border-radius: 1.8rem;
+  background: #FFFFFF;
+}
+.newsletter-email-wrap svg {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  fill: none;
+  stroke: #073B78;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.newsletter-email-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #073B78;
+  font: 1.1rem Arial, sans-serif;
+}
+.newsletter-email-wrap input::placeholder { color: #174A70; opacity: 1; }
+.newsletter-submit {
+  width: 100%;
+  min-height: 64px;
+  margin-top: .8rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #073B78;
+  color: #FFFFFF;
+  font: 700 1.8rem Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+.newsletter-submit:disabled { opacity: .7; }
+.newsletter-feedback {
+  min-height: 1.2em;
+  margin: .35rem 0 0;
+  color: #073B78;
+  font: .9rem Arial, sans-serif;
+}
+.newsletter-thanks {
+  margin: .55rem 0 .15rem;
+  color: #073B78;
+  font: italic clamp(1.35rem, 4.5vw, 1.9rem)/1.2 "Brush Script MT", "Segoe Script", cursive;
+}
+.newsletter-wave {
+  width: 130px;
+  height: 22px;
+  position: relative;
+  margin: .2rem auto 0;
+}
+.newsletter-wave span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 13px;
+  border-top: 5px solid #159EDB;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+.newsletter-wave span + span {
+  top: 7px;
+  transform: rotate(2deg);
+}
+@media (max-width: 420px) {
+  .newsletter-modal { width: 94vw; border-radius: 1.3rem; }
+  .newsletter-card { padding: 1.35rem .9rem .95rem; }
+  .newsletter-close { width: 36px; height: 36px; top: .55rem; right: .55rem; }
+  .newsletter-description { margin-bottom: .85rem; }
+  .newsletter-email-wrap { min-height: 54px; padding: .45rem .65rem; }
+  .newsletter-email-wrap input { font-size: .98rem; }
+  .newsletter-submit { min-height: 56px; font-size: 1.55rem; }
+}
