@@ -1350,3 +1350,16 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     font-size: 14px;
   }
 }
+
+
+/* EGift link page only: keep the blue top and bottom bars, clear their contents,
+   and reduce the top bar to half its previous mobile height. */
+.egift-link-page .site-header {
+  min-height: 54px;
+  height: 54px;
+  padding: 0;
+}
+.egift-link-page .site-header > *,
+.egift-link-page .bottom-nav > * {
+  display: none !important;
+}
