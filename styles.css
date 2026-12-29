@@ -795,12 +795,12 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   gap: .35rem;
 }
 .site-header .brand-tagline .tagline-palm {
-  width: 15px !important;
-  height: 15px !important;
-  min-width: 15px !important;
-  min-height: 15px !important;
-  max-width: 15px !important;
-  max-height: 15px !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
   flex: 0 0 15px !important;
   vertical-align: middle;
 }
