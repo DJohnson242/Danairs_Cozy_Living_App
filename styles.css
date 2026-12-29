@@ -1446,3 +1446,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     padding: 0;
   }
 }
+
+/* User-approved adjustment: reduce the newsletter pop-up's displayed size by 40%; preserve its artwork, colours, wording, controls and placement. */
+.newsletter-modal {
+  transform: scale(.6);
+  transform-origin: bottom center;
+}
