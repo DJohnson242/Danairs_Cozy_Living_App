@@ -429,3 +429,16 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .bahamas-home-image { aspect-ratio: 4.5 / 1; }
   .quote-panel { border-radius: .95rem; }
 }
+
+
+/* Quiet service status, kept below the page content so the approved screens stay unchanged. */
+.connection-status {
+  width: min(92%, 700px);
+  margin: .35rem auto .8rem;
+  padding: .35rem .6rem;
+  color: #526D80;
+  font: .72rem/1.4 Arial, sans-serif;
+  text-align: center;
+}
+.connection-status[data-state="connected"] { color: #276749; }
+.connection-status[data-state="error"] { color: #9B2C2C; }
