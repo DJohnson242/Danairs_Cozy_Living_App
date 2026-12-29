@@ -57,10 +57,11 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .search-link { justify-self: start; }
 .brand-logo {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 26px;
+  height: 26px;
   margin: 0 auto .15rem;
   object-fit: contain;
+  border-radius: 50%;
 }
 .brand {
   display: block;
