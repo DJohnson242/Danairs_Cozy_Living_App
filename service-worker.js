@@ -1,4 +1,4 @@
-const CACHE_NAME = "danairs-cozy-living-shell-v6";
+const CACHE_NAME = "danairs-cozy-living-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,7 +7,8 @@ const APP_SHELL = [
   "./supabase-client.js",
   "./manifest.webmanifest",
   "./Untitled%20design.png",
-  "./assets/store-scenes.jpg"
+  "./assets/store-scenes.jpg",
+  "./assets/cozy-living-home-hero-1.jpg"
 ];
 
 self.addEventListener("install", (event) => {
