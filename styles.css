@@ -1278,10 +1278,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .newsletter-modal .newsletter-email-overlay {
   position: absolute;
-  left: 14%;
-  top: 67%;
-  width: 72%;
-  height: 7.5%;
+  left: 30.3%;
+  top: 74%;
+  width: 41.7%;
+  height: 5.9%;
   display: block;
   pointer-events: auto;
 }
@@ -1290,10 +1290,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   height: 100%;
   min-height: 0;
   padding: .25rem .7rem;
-  border: 1.5px solid #174A70;
+  border: 0;
   border-radius: 10px;
   outline: none;
-  background: rgba(255,255,255,.96);
+  background: rgba(255,248,217,.98);
   color: #174A70;
   font: 16px Arial, sans-serif;
   text-align: center;
@@ -1305,9 +1305,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-modal .newsletter-add-email {
   position: absolute;
   left: 30.2%;
-  top: 78.3%;
-  width: 41.8%;
-  height: 6.3%;
+  top: 66%;
+  width: 39.2%;
+  height: 5.9%;
   padding: 0;
   border: 0;
   border-radius: 12px;
@@ -1320,13 +1320,17 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .newsletter-modal .newsletter-feedback {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 86%;
+  left: 30.2%;
+  right: 30.6%;
+  top: 66%;
+  height: 5.9%;
   min-height: 1.4em;
   margin: 0;
-  color: #174A70;
-  font: 700 16px Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font: 700 17px Arial, sans-serif;
   text-align: center;
   pointer-events: none;
 }
