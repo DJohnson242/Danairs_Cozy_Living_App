@@ -676,3 +676,19 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     border-radius: 1rem;
   }
 }
+
+
+/* Neutral white cards for the three Shop collections; keep the layout and separation. */
+.store-screen .store-section#coastal,
+.store-screen .store-section#digital,
+.store-screen .bahamas-section {
+  background: #FFFFFF;
+  border-color: #E3E7E5;
+  box-shadow: 0 3px 12px rgba(25, 45, 40, .05);
+}
+.store-screen .store-section#coastal .primary-button,
+.store-screen .store-section#digital .primary-button,
+.store-screen .bahamas-section .primary-button {
+  background: #0B4F50;
+  color: #FFFFFF;
+}
