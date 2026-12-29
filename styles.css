@@ -450,3 +450,19 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .connection-status[data-state="connected"] { color: #276749; }
 .connection-status[data-state="error"] { color: #9B2C2C; }
+
+ 
+/* Final appearance corrections — exact brand sizes and edge-to-edge hero. */
+.site-header .brand-script { font-size: 50px !important; }
+.site-header .brand-name { font-size: 22px !important; }
+.home-screen > .home-hero-image {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: 100vw;
+  max-width: 100vw;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
