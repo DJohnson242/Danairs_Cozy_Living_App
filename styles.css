@@ -824,7 +824,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   border: 2px solid #174A70;
   border-radius: 1.8rem;
   background: transparent;
-  color: #073B78;
+  color: #174A70;
+  transform: scale(.6);
+  transform-origin: bottom center;
   box-shadow: 0 18px 55px rgba(4, 37, 76, .28);
 }
 .newsletter-modal::backdrop {
@@ -833,7 +835,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-card {
   position: relative;
   padding: clamp(1.5rem, 5vw, 2.1rem) clamp(1.1rem, 5vw, 2rem) 1.25rem;
-  background: #FFFBEA;
+  background: #FFF4CC;
   text-align: center;
 }
 .newsletter-close {
@@ -851,12 +853,12 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .newsletter-script {
   margin: .1rem 2.3rem -.15rem;
-  color: #073B78;
+  color: #174A70;
   font: italic clamp(2.5rem, 9vw, 4.2rem)/1.05 "Brush Script MT", "Segoe Script", cursive;
 }
 .newsletter-card h2 {
   margin: 0;
-  color: #073B78;
+  color: #174A70;
   font: 700 clamp(2.5rem, 9vw, 4.3rem)/1.02 Georgia, "Times New Roman", serif;
 }
 .newsletter-divider {
@@ -865,18 +867,18 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   justify-content: center;
   gap: .65rem;
   margin: .7rem 0 .35rem;
-  color: #073B78;
+  color: #174A70;
 }
 .newsletter-divider span {
   height: 3px;
   flex: 1;
   border-radius: 99px;
-  background: #073B78;
+  background: #174A70;
 }
 .newsletter-divider b { font-size: 2.4rem; line-height: 1; }
 .newsletter-description {
   margin: .35rem 0 1.15rem;
-  color: #073B78;
+  color: #174A70;
   font: 700 clamp(1.15rem, 4vw, 1.55rem)/1.32 Georgia, "Times New Roman", serif;
 }
 .newsletter-email-wrap {
@@ -894,7 +896,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   height: 34px;
   flex: 0 0 34px;
   fill: none;
-  stroke: #073B78;
+  stroke: #174A70;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -905,7 +907,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   border: 0;
   outline: 0;
   background: transparent;
-  color: #073B78;
+  color: #174A70;
   font: 1.1rem Arial, sans-serif;
 }
 .newsletter-email-wrap input::placeholder { color: #174A70; opacity: 1; }
@@ -924,12 +926,12 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-feedback {
   min-height: 1.2em;
   margin: .35rem 0 0;
-  color: #073B78;
+  color: #174A70;
   font: .9rem Arial, sans-serif;
 }
 .newsletter-thanks {
   margin: .55rem 0 .15rem;
-  color: #073B78;
+  color: #174A70;
   font: italic clamp(1.35rem, 4.5vw, 1.9rem)/1.2 "Brush Script MT", "Segoe Script", cursive;
 }
 .newsletter-wave {
