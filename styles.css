@@ -640,3 +640,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     border-radius: 1rem;
   }
 }
+
+
+/* Slightly softer light-green fill for the two separate Shop collection boxes. */
+.store-screen .store-section#coastal,
+.store-screen .store-section#digital {
+  background-color: #E4F2E1;
+}
