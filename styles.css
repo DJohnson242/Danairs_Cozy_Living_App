@@ -266,9 +266,11 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .home-hero-image {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
-  aspect-ratio: 2 / 3;
-  object-fit: contain;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: unset;
   object-position: center;
   background: #EAF6FC;
 }
@@ -409,14 +411,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .shop-banner { scroll-margin-top: .5rem; }
 .store-screen .store-section { scroll-margin-top: .5rem; }
 @media (min-width: 760px) {
-  .home-hero-image { aspect-ratio: 2 / 3; }
+  .home-hero-image { width: 100%; height: auto; aspect-ratio: auto; }
   .home-intro { padding: .8rem 0 1rem; }
   .home-button { min-height: 66px; }
   .collection-tile { border-radius: 1.15rem; }
   .tile-label { min-height: 54px; }
 }
 @media (max-width: 420px) {
-  .home-hero-image { aspect-ratio: 2 / 3; max-height: none; }
+  .home-hero-image { width: 100%; height: auto; aspect-ratio: auto; max-height: none; }
   .home-intro { padding: .6rem 0 .85rem; }
   .home-intro h1 { font-size: 1.55rem; }
   .mist-pill { padding: .24rem .85rem; font-size: .9rem; }
