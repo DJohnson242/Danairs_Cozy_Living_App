@@ -1355,11 +1355,23 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 /* EGift link page only: keep the blue top and bottom bars, clear their contents,
    and reduce the top bar to half its previous mobile height. */
 .egift-link-page .site-header {
-  min-height: 54px;
-  height: 54px;
+  min-height: 66px;
+  height: 66px;
   padding: 0;
 }
 .egift-link-page .site-header > *,
 .egift-link-page .bottom-nav > * {
   display: none !important;
+}
+@media (min-width: 760px) {
+  .egift-link-page .site-header {
+    min-height: 78px;
+    height: 78px;
+  }
+}
+@media (max-width: 420px) {
+  .egift-link-page .site-header {
+    min-height: 54px;
+    height: 54px;
+  }
 }
