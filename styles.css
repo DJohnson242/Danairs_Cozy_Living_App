@@ -1402,3 +1402,13 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     height: 54px;
   }
 }
+
+
+/* Approved title-colour correction: match the five specified headings to the E-Gift Cards title. */
+.home-intro h1,
+.explore-world h2,
+.store-screen .store-section#coastal h2,
+.store-screen .store-section#digital h2,
+.store-screen .bahamas-section h2 {
+  color: #174A70;
+}
