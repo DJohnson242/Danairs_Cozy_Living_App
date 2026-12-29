@@ -966,3 +966,91 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .explore-world h2 {
   margin-bottom: 1.5rem;
 }
+
+
+/* Dedicated E-Gift Cards page — matching the approved coastal app style. */
+.gift-page {
+  min-height: calc(100vh - 220px);
+  padding: clamp(1.5rem, 6vw, 3rem) 1rem 2.5rem;
+  background: var(--white);
+}
+.gift-page-inner {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  text-align: center;
+}
+.gift-page-kicker {
+  margin: 0 0 .5rem;
+  color: var(--deep-blue);
+  font: italic 1.1rem Georgia, serif;
+}
+.gift-page h1 {
+  margin: 0 0 1rem;
+  color: var(--deep-blue);
+  font: 700 clamp(2rem, 7vw, 2.7rem)/1.15 Georgia, serif;
+}
+.gift-page-copy {
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.gift-page-panel {
+  margin: 1.5rem auto;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--mist-yellow);
+  box-shadow: 0 8px 22px rgba(23,74,112,.07);
+}
+.gift-page-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--deep-blue);
+  background: var(--mist-blue);
+}
+.gift-page-icon svg {
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gift-page-panel h2 {
+  margin: 0 0 .6rem;
+  color: var(--deep-blue);
+  font-size: 1.35rem;
+}
+.gift-page-panel p {
+  margin: 0;
+}
+.gift-page-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.gift-page-actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem 1.15rem;
+  border-radius: 999px;
+  background: var(--deep-blue);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.gift-page-actions a.secondary {
+  border: 1px solid var(--deep-blue);
+  background: var(--white);
+  color: var(--deep-blue);
+}
