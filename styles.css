@@ -1179,4 +1179,4 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .cart-note { color: #526D80; font-size: .9rem; }
 .cart-empty { padding: 1.2rem .4rem; text-align: center; }
 .cart-empty p { margin: .3rem 0 .8rem; }
-[hidden] { display: none !important; }
+.account-page [hidden], .cart-page [hidden] { display: none !important; }
