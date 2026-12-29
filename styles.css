@@ -75,14 +75,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .brand-name {
   display: block;
   margin-top: .08rem;
-  font-size: clamp(1.15rem, 4.8vw, 1.9rem);
+  font-size: 28.8px;
   font-weight: 700;
   letter-spacing: -.025em;
 }
 .brand-tagline {
   display: block;
   margin-top: .5rem;
-  font: 700 clamp(.48rem, 1.9vw, .72rem)/1.2 Georgia, serif;
+  font: 700 13px/1.2 Georgia, serif;
   letter-spacing: .12em;
 }
 .menu-control { justify-self: end; position: relative; }
@@ -144,7 +144,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-section h1, .store-section h2 {
   margin: .15rem 0 .05rem;
   color: var(--ink);
-  font-size: clamp(1.8rem, 5.6vw, 2.8rem);
+  font-size: 24.8px;
   font-weight: 700;
   line-height: 1.12;
 }
@@ -243,12 +243,11 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .header-icon { width: 38px; height: 40px; }
   .header-icon svg { width: 24px; height: 24px; }
   .brand-script { font-size: 1.9rem; }
-  .brand-name { font-size: 1.12rem; }
-  .brand-tagline { margin-top: .38rem; font-size: .46rem; letter-spacing: .09em; }
+  .brand-tagline { margin-top: .38rem; font-size: 13px; letter-spacing: .09em; }
   .shop-banner { min-height: 48px; margin: .75rem auto .85rem; font-size: 1.05rem; gap: .5rem; }
   .shop-banner svg { width: 25px; height: 25px; }
   .store-section { width: 94%; padding-top: .45rem; padding-bottom: 1.5rem; }
-  .store-section h1, .store-section h2 { font-size: 1.8rem; }
+  .store-section h1, .store-section h2 { font-size: 24.8px; }
   .section-subtitle { font-size: .98rem; margin: .35rem 0 1rem; }
   .photo-panel { aspect-ratio: 2.35 / 1; border-radius: .8rem; }
   .primary-button { width: 78%; min-height: 46px; margin-top: .55rem; padding: .6rem .75rem; font-size: .95rem; }
