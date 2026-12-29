@@ -466,3 +466,18 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+
+/* Home Explore tiles: separate original images, equal frames, no crop or distortion. */
+.collection-tiles .tile-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.15 / 1;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  padding: .25rem;
+  background-color: #EAF6FC;
+  background-image: none;
+  background-size: auto;
+}
