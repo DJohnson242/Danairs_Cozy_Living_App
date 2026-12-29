@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./Untitled%20design.png">
   <link rel="apple-touch-icon" href="./Untitled%20design.png">
-  <link rel="stylesheet" href="./styles.css?v=37">
+  <link rel="stylesheet" href="./styles.css?v=38">
   <title>Danair's Cozy Living | Coastal Living, Brought Home</title>
 </head>
 <body id="top">
@@ -106,7 +106,11 @@
     <div class="newsletter-card">
       <button class="newsletter-close" id="newsletter-close" type="button" aria-label="Close newsletter sign-up">×</button>
       <h2 class="visually-hidden" id="newsletter-title">Join our little coastal community</h2>
-      <form class="newsletter-form" id="newsletter-form">
+      <div class="newsletter-image-wrap">
+        <img class="newsletter-image" src="./Join%20our%20little%20coastal%20community._20261229_142736_0000.jpg" alt="Danair's Cozy Living newsletter invitation">
+        <button class="newsletter-add-email" id="newsletter-add-email" type="button" aria-label="Add your email to subscribe to the newsletter"></button>
+      </div>
+      <form class="newsletter-form" id="newsletter-form" hidden>
         <svg class="newsletter-email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg>
         <label class="newsletter-email-wrap">
           <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email address" required>
