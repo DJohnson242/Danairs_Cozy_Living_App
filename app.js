@@ -140,11 +140,25 @@ if (window.danairsSupabase) {
 // Shows once per browser session; closing it prevents another interruption that session.
 const newsletterModal = document.querySelector("#newsletter-modal");
 const newsletterClose = document.querySelector("#newsletter-close");
+const newsletterAddEmail = document.querySelector("#newsletter-add-email");
 const newsletterForm = document.querySelector("#newsletter-form");
+const newsletterEmail = document.querySelector("#newsletter-email");
 const newsletterFeedback = document.querySelector("#newsletter-feedback");
 const newsletterSubmit = newsletterForm?.querySelector('button[type="submit"]');
 
 let newsletterAutoCloseTimer;
+
+newsletterAddEmail?.addEventListener("click", () => {
+  if (newsletterAutoCloseTimer) {
+    window.clearTimeout(newsletterAutoCloseTimer);
+    newsletterAutoCloseTimer = null;
+  }
+  if (newsletterForm) {
+    newsletterForm.hidden = false;
+    newsletterEmail?.focus({ preventScroll: true });
+    newsletterForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+});
 
 function closeNewsletterModal() {
   if (newsletterAutoCloseTimer) {
