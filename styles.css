@@ -759,3 +759,12 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .collection-blurb {
   color: #174A70;
 }
+
+
+/* User-approved spacing only: add two layers of breathing room below the Home shop button and sandy-toes line. */
+.home-intro .home-button {
+  margin-bottom: 2rem;
+}
+.quote-panel p {
+  margin-bottom: 2rem;
+}
