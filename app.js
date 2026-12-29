@@ -144,7 +144,13 @@ const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterFeedback = document.querySelector("#newsletter-feedback");
 const newsletterSubmit = newsletterForm?.querySelector('button[type="submit"]');
 
+let newsletterAutoCloseTimer;
+
 function closeNewsletterModal() {
+  if (newsletterAutoCloseTimer) {
+    window.clearTimeout(newsletterAutoCloseTimer);
+    newsletterAutoCloseTimer = null;
+  }
   if (newsletterModal?.open) newsletterModal.close();
   try { sessionStorage.setItem("danairNewsletterDismissed", "yes"); } catch (_) {}
 }
@@ -154,7 +160,10 @@ if (newsletterModal) {
   try { alreadyDismissed = sessionStorage.getItem("danairNewsletterDismissed") === "yes"; } catch (_) {}
   if (!alreadyDismissed) {
     window.setTimeout(() => {
-      if (!newsletterModal.open) newsletterModal.showModal();
+      if (!newsletterModal.open) {
+        newsletterModal.show();
+        newsletterAutoCloseTimer = window.setTimeout(closeNewsletterModal, 10000);
+      }
     }, 1800);
   }
 }
