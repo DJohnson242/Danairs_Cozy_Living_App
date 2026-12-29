@@ -1,4 +1,4 @@
-const CACHE_NAME = "danairs-cozy-living-shell-v31";
+const CACHE_NAME = "danairs-cozy-living-shell-v32";
 const APP_SHELL = [
   "./",
   "./index.html",
