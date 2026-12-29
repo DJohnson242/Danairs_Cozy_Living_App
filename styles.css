@@ -647,3 +647,32 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .store-section#digital {
   background-color: #E4F2E1;
 }
+
+
+/* Keep the Bahamas collection as its own separated Shop card too. */
+.store-screen .bahamas-section {
+  display: flow-root;
+  width: min(92%, 900px);
+  margin: 1.35rem auto 1.35rem;
+  padding: 1.1rem .8rem 1.2rem;
+  background: #E4F2E1;
+  border: 1px solid #C6DFC5;
+  border-radius: 1.15rem;
+  box-shadow: 0 3px 12px rgba(49, 91, 59, .07);
+}
+.store-screen .bahamas-section h2,
+.store-screen .bahamas-section .section-subtitle {
+  color: #315B3B;
+}
+.store-screen .bahamas-section .primary-button {
+  background: #C8E7C7;
+  color: #315B3B;
+}
+@media (max-width: 420px) {
+  .store-screen .bahamas-section {
+    width: 92%;
+    margin: 1.15rem auto;
+    padding: .95rem .65rem 1.05rem;
+    border-radius: 1rem;
+  }
+}
