@@ -716,3 +716,24 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .bahamas-section h2 {
   color: #000000;
 }
+
+
+/* Requested Shop collection text and button colours. */
+.store-screen .store-section#coastal .section-subtitle,
+.store-screen .store-section#digital .section-subtitle,
+.store-screen .bahamas-section .section-subtitle,
+.store-screen .store-section#coastal .collection-blurb,
+.store-screen .store-section#digital .collection-blurb {
+  color: #0788D0;
+}
+.store-screen .store-section#coastal h2,
+.store-screen .store-section#digital h2,
+.store-screen .bahamas-section h2 {
+  color: #000000;
+}
+.store-screen .store-section#coastal .primary-button,
+.store-screen .store-section#digital .primary-button,
+.store-screen .bahamas-section .primary-button {
+  background: #FFF4CC;
+  color: #174A70;
+}
