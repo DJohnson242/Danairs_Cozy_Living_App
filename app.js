@@ -196,7 +196,7 @@ newsletterForm?.addEventListener("submit", async (event) => {
 
     if (error && error.code !== "23505") throw error;
 
-    if (newsletterFeedback) newsletterFeedback.textContent = "Thank you! 🙂";
+    if (newsletterFeedback) newsletterFeedback.textContent = "Thank you😊";
     if (newsletterEmail) newsletterEmail.disabled = true;
     try { sessionStorage.setItem("danairNewsletterDismissed", "yes"); } catch (_) {}
     if (newsletterAutoCloseTimer) window.clearTimeout(newsletterAutoCloseTimer);
