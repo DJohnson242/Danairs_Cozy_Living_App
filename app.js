@@ -89,6 +89,8 @@ if (
 // Reuse the single client created by supabase-client.js.
 // This read-only check confirms the browser can reach the Data API.
 async function verifySupabaseConnection(client) {
+  const statusElement = document.querySelector("#connection-status");
+
   try {
     const { error } = await client
       .from("categories")
@@ -96,12 +98,25 @@ async function verifySupabaseConnection(client) {
       .limit(1);
 
     if (error) {
-      console.error("Danair's Cozy Living: Supabase check failed:", error.message);
-      return;
+      throw error;
+    }
+
+    if (statusElement) {
+      statusElement.textContent = "Connection established.";
+      statusElement.dataset.state = "connected";
     }
 
     console.info("Danair's Cozy Living: Supabase Data API connected.");
   } catch (error) {
+    const message = error && error.message
+      ? error.message
+      : "Please check the connection and try again.";
+
+    if (statusElement) {
+      statusElement.textContent = "Connection needs attention: " + message;
+      statusElement.dataset.state = "error";
+    }
+
     console.error("Danair's Cozy Living: Supabase connection check failed:", error);
   }
 }
