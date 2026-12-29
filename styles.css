@@ -481,3 +481,18 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   background-image: none;
   background-size: auto;
 }
+
+
+/* Explore Our World — individual uploaded images, equal frames, full image visible. */
+.collection-tiles .tile-image {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-color: #FFFFFF;
+}
+.collection-tiles .tile-coastal {
+  background-image: url("./assets/dc6a8cd2-5342-448c-96bf-612e6b07a5d1.png");
+}
+.collection-tiles .tile-digital {
+  background-image: url("./assets/89d39efe-9cc5-4434-90cf-e8e6177f1043.png");
+}
