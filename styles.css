@@ -1375,3 +1375,30 @@ a, summary { -webkit-tap-highlight-color: transparent; }
     height: 54px;
   }
 }
+
+
+/* Simple link pages: retain the empty blue top strip and remove the entire blue bottom strip. */
+.egift-link-page .bottom-nav,
+.digital-link-page .bottom-nav {
+  display: none !important;
+}
+.digital-link-page .site-header {
+  min-height: 66px;
+  height: 66px;
+  padding: 0;
+}
+.digital-link-page .site-header > * {
+  display: none !important;
+}
+@media (min-width: 760px) {
+  .digital-link-page .site-header {
+    min-height: 78px;
+    height: 78px;
+  }
+}
+@media (max-width: 420px) {
+  .digital-link-page .site-header {
+    min-height: 54px;
+    height: 54px;
+  }
+}
