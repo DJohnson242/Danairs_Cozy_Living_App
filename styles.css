@@ -768,3 +768,12 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .quote-panel p {
   margin-bottom: 2rem;
 }
+
+
+/* User-approved adjustment: extend the Bahamas image down to meet the green quote box. */
+.home-bahamas {
+  margin-bottom: 0;
+}
+.quote-panel {
+  margin-top: 0;
+}
