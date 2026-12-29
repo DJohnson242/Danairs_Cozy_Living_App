@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B4F50">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css?v=35">
+  <title>Customer Login | Danair's Cozy Living</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Danair's Cozy Living home">
+      <img class="brand-logo" src="./Untitled%20design.png" alt="" width="30" height="30">
+      <span class="brand-script">Danair's</span>
+      <span class="brand-name">Cozy Living</span>
+      <span class="brand-tagline">coastal living, brought home</span>
+    </a>
+  </header>
+  <main class="account-page">
+    <h1>Your Account</h1>
+    <p class="account-intro">Sign in or create an account to keep your coastal shopping connected.</p>
+    <section class="account-panel" aria-label="Customer account">
+      <div class="account-tabs" id="account-tabs">
+        <button type="button" data-mode="signin" aria-pressed="true">Sign In</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create Account</button>
+      </div>
+      <form class="account-form" id="signin-form">
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+        <button class="account-action primary" type="submit">Sign In</button>
+        <button class="account-action" id="forgot-open" type="button">Forgot password?</button>
+      </form>
+      <form class="account-form" id="signup-form" hidden>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>Create password<input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+        <button class="account-action primary" type="submit">Create Account</button>
+      </form>
+      <form class="account-form" id="reset-request-form" hidden>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <button class="account-action primary" type="submit">Send Reset Link</button>
+        <button class="account-action" id="back-to-signin" type="button">Back to Sign In</button>
+      </form>
+      <form class="account-form" id="new-password-form" hidden>
+        <label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+        <button class="account-action primary" type="submit">Save New Password</button>
+      </form>
+      <div class="account-user" id="account-user" hidden>
+        <p>You are signed in as:</p>
+        <strong id="account-email"></strong>
+        <button class="account-action primary" id="signout-button" type="button">Sign Out</button>
+      </div>
+      <p class="account-feedback" id="account-feedback" role="status" aria-live="polite"></p>
+    </section>
+    <nav class="account-links" aria-label="Account page links">
+      <a href="./cart.html">View Cart</a>
+      <a href="./index.html">Return to Store</a>
+    </nav>
+  </main>
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="./index.html"><span>Home</span></a>
+    <a href="./account.html" aria-current="page"><span>Login</span></a>
+    <a href="./cart.html"><span>Cart</span></a>
+    <a href="./e-gift-cards.html"><span>E-Gift</span></a>
+    <a href="mailto:danairscozyliving@gmail.com"><span>Contact</span></a>
+  </nav>
+  <script type="module" src="./supabase-client.js"></script>
+  <script src="./account.js" defer></script>
+</body>
+</html>
