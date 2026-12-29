@@ -1423,3 +1423,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 #bahamas-title {
   color: #174A70 !important;
 }
+
+/* E-Gift page: remove the blue top header bar and bottom navigation bar only. */
+.egift-link-page .site-header,
+.egift-link-page .bottom-nav {
+  display: none !important;
+}
