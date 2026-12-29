@@ -835,7 +835,8 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-card {
   position: relative;
   padding: clamp(1.5rem, 5vw, 2.1rem) clamp(1.1rem, 5vw, 2rem) 1.25rem;
-  background: #FFF4CC;
+  background: var(--mist-yellow);
+  color: var(--ocean-blue);
   text-align: center;
 }
 .newsletter-close {
