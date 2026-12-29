@@ -777,3 +777,18 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .quote-panel {
   margin-top: 0;
 }
+
+
+/* Small natural-colour palm illustrations beside the yellow header tagline. */
+.site-header .brand-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+}
+.site-header .tagline-palm {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  vertical-align: middle;
+}
