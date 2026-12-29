@@ -157,7 +157,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .photo-panel {
   width: 100%;
-  aspect-ratio: 3.2 / 1;
+  aspect-ratio: 2.45 / 1;
   border-radius: 1.1rem;
   background-image: url("./assets/store-scenes.jpg");
   background-repeat: no-repeat;
@@ -232,8 +232,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 760px) {
   .site-header { min-height: 156px; }
   .shop-banner { margin-top: 1.2rem; margin-bottom: 1.3rem; }
-  .store-section { padding-bottom: 1.45rem; }
-  .photo-panel { aspect-ratio: 3.2 / 1; }
+  .store-section { padding-bottom: 2rem; }
+  .store-section h2 { margin-bottom: .25rem; }
+  .section-subtitle { margin: .35rem 0 1.1rem; }
+  .photo-panel { aspect-ratio: 2.45 / 1; }
   .primary-button { min-height: 66px; margin-top: .55rem; }
 }
 @media (max-width: 420px) {
@@ -245,10 +247,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .brand-tagline { margin-top: .38rem; font-size: .46rem; letter-spacing: .09em; }
   .shop-banner { min-height: 48px; margin: .75rem auto .85rem; font-size: 1.05rem; gap: .5rem; }
   .shop-banner svg { width: 25px; height: 25px; }
-  .store-section { width: 94%; padding-top: .2rem; padding-bottom: 1.05rem; }
+  .store-section { width: 94%; padding-top: .45rem; padding-bottom: 1.5rem; }
   .store-section h1, .store-section h2 { font-size: 1.8rem; }
-  .section-subtitle { font-size: .98rem; margin-bottom: .75rem; }
-  .photo-panel { aspect-ratio: 3.05 / 1; border-radius: .8rem; }
+  .section-subtitle { font-size: .98rem; margin: .35rem 0 1rem; }
+  .photo-panel { aspect-ratio: 2.35 / 1; border-radius: .8rem; }
   .primary-button { width: 78%; min-height: 46px; margin-top: .55rem; padding: .6rem .75rem; font-size: .95rem; }
   .bottom-nav { min-height: 72px; }
   .bottom-nav a { min-width: 58px; font-size: .72rem; }
@@ -263,13 +265,13 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .home-screen, .store-screen { width: 100%; }
 .home-screen { padding: 0 0 1rem; text-align: center; }
 .home-hero-image {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 2 / 3;
-  background-image: url("./assets/cozy-living-home-hero-1.jpg");
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
-  background-color: #EAF6FC;
+  object-fit: contain;
+  object-position: center;
+  background: #EAF6FC;
 }
 .home-intro {
   width: min(94%, 900px);
