@@ -751,3 +751,11 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .bahamas-section .section-subtitle {
   color: #174A70;
 }
+
+/* Small descriptive copy only — ocean blue; headings and buttons remain unchanged. */
+.home-description,
+.home-section-subtitle,
+.store-screen .section-subtitle,
+.store-screen .collection-blurb {
+  color: #174A70;
+}
