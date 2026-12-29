@@ -102,8 +102,7 @@ async function verifySupabaseConnection(client) {
     }
 
     if (statusElement) {
-      statusElement.textContent = "Connection established.";
-      statusElement.dataset.state = "connected";
+      statusElement.textContent = "Subscribe 💌";
     }
 
     console.info("Danair's Cozy Living: Supabase Data API connected.");
@@ -113,8 +112,7 @@ async function verifySupabaseConnection(client) {
       : "Please check the connection and try again.";
 
     if (statusElement) {
-      statusElement.textContent = "Connection needs attention: " + message;
-      statusElement.dataset.state = "error";
+      statusElement.textContent = "Subscribe 💌";
     }
 
     console.error("Danair's Cozy Living: Supabase connection check failed:", error);
