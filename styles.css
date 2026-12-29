@@ -786,10 +786,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   justify-content: center;
   gap: .35rem;
 }
-.site-header .tagline-palm {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
+.site-header .brand-tagline .tagline-palm {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  max-width: 15px !important;
+  max-height: 15px !important;
+  flex: 0 0 15px !important;
   vertical-align: middle;
 }
 
