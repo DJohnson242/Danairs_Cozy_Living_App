@@ -1412,3 +1412,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-screen .bahamas-section h2 {
   color: #174A70;
 }
+
+
+/* Exact approved title targets: use the page's actual heading IDs and collection-card labels. */
+#welcome-title,
+#explore-title,
+.tile-label,
+#coastal-title,
+#digital-title,
+#bahamas-title {
+  color: #174A70 !important;
+}
