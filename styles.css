@@ -264,11 +264,13 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .home-screen { padding: 0 0 1rem; text-align: center; }
 .home-hero-image {
   width: 100%;
-  aspect-ratio: 2.7 / 1;
+  max-height: 460px;
+  aspect-ratio: 16 / 9;
   background-image: url("./assets/cozy-living-home-hero-1.jpg");
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
+  background-color: #EAF6FC;
 }
 .home-intro {
   width: min(94%, 900px);
@@ -414,7 +416,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .tile-label { min-height: 54px; }
 }
 @media (max-width: 420px) {
-  .home-hero-image { aspect-ratio: 2.45 / 1; }
+  .home-hero-image { aspect-ratio: 16 / 9; max-height: 360px; }
   .home-intro { padding: .6rem 0 .85rem; }
   .home-intro h1 { font-size: 1.55rem; }
   .mist-pill { padding: .24rem .85rem; font-size: .9rem; }
