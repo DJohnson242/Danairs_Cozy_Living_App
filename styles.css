@@ -1465,3 +1465,20 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   font-size: 0;
   text-shadow: none;
 }
+
+/* Approved newsletter adjustment: place the tan email field inside the yellow
+   signup area, align both controls to the same width, and leave room for Subscribe. */
+.newsletter-modal .newsletter-email-overlay {
+  left: 26.5%;
+  top: 66%;
+  width: 47%;
+  height: 6.5%;
+  z-index: 2;
+}
+.newsletter-modal .newsletter-add-email {
+  left: 26.5%;
+  top: 73%;
+  width: 47%;
+  height: 5.5%;
+  z-index: 1;
+}
