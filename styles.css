@@ -1520,9 +1520,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   content: "";
   position: absolute;
   left: 28%;
-  top: 73%;
+  top: 72.5%;
   width: 46%;
-  height: 8.2%;
+  height: 9%;
   background: #fffdeb;
+  z-index: 10;
   pointer-events: none;
 }
