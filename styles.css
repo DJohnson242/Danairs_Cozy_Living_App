@@ -1510,3 +1510,19 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .subpage .bottom-nav {
   display: none !important;
 }
+
+
+/* User-approved newsletter correction: hide only the printed tan Add Email field in the popup artwork. */
+.newsletter-image-wrap {
+  position: relative;
+}
+.newsletter-image-wrap::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: 73%;
+  width: 46%;
+  height: 8.2%;
+  background: #fffdeb;
+  pointer-events: none;
+}
