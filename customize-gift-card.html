@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0788D0">
+  <meta name="description" content="Personalize your Danair’s Cozy Living e-gift card.">
+  <title>Customize Your E-Gift Card | Danair’s Cozy Living</title>
+  <link rel="stylesheet" href="./styles.css?v=44">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+  <style>
+    .custom-gift-page { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
+    .custom-gift-page h1, .custom-gift-page h2 { color: var(--deep-blue); }
+    .custom-gift-page h1 { margin: .25rem 0 .6rem; text-align: center; }
+    .custom-gift-kicker { color: var(--deep-blue); text-align: center; margin: 0; }
+    .custom-gift-intro { text-align: center; margin: 0 auto 1.25rem; max-width: 34rem; }
+    .custom-gift-panel { background: #fff; border: 1px solid var(--border); border-radius: 1rem; padding: 1.1rem; box-shadow: 0 4px 14px rgba(23,74,112,.07); }
+    .custom-gift-amount { background: var(--mist-yellow); color: var(--deep-blue); border-radius: .75rem; padding: .8rem; text-align: center; font: 700 1.35rem Georgia,serif; margin: 0 0 1rem; }
+    .custom-gift-field { display: grid; gap: .35rem; margin: .9rem 0; color: var(--deep-blue); font-weight: 600; }
+    .custom-gift-field input, .custom-gift-field textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: .55rem; padding: .75rem; font: inherit; color: #174A70; background: #fff; }
+    .custom-gift-field textarea { min-height: 110px; resize: vertical; }
+    .delivery-choices { display: grid; gap: .65rem; margin: .75rem 0 1rem; }
+    .delivery-choice { display: flex; align-items: center; gap: .65rem; padding: .85rem; border: 1px solid var(--border); border-radius: .7rem; color: var(--deep-blue); background: #fff; }
+    .delivery-choice input { accent-color: var(--deep-blue); width: 1.1rem; height: 1.1rem; }
+    .delivery-details { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .4rem; }
+    .message-counter { text-align: right; color: var(--deep-blue); font-size: .85rem; font-weight: 400; }
+    .custom-gift-note { font-size: .9rem; color: var(--deep-blue); margin: .8rem 0 0; }
+    .custom-gift-actions { display: flex; justify-content: center; margin-top: 1.2rem; }
+    .custom-gift-actions a { display: inline-block; padding: .75rem 1.1rem; border-radius: 2rem; background: var(--mist-yellow); color: var(--deep-blue); text-decoration: none; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="egift-link-page subpage">
+  <header class="site-header">
+    <a class="header-icon search-link" href="./index.html#store" aria-label="Explore the store">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
+    </a>
+    <a class="brand" href="./Untitled%20design.png" target="_blank" rel="noopener" aria-label="Open the full Danair’s Cozy Living logo image">
+      <img class="brand-logo" src="./Untitled%20design.png" alt="" width="36" height="36">
+      <span class="brand-script">Danair's</span>
+      <span class="brand-name">Cozy Living</span>
+      <span class="brand-tagline">coastal living, brought home</span>
+    </a>
+    <a class="header-icon menu-control" href="./e-gift-cards.html" aria-label="Back to E-Gift Cards">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14 0M12 5l7 7-7 7"></path></svg>
+    </a>
+  </header>
+
+  <main class="custom-gift-page">
+    <p class="custom-gift-kicker">A thoughtful little something</p>
+    <h1>Customize Your E-Gift Card</h1>
+    <p class="custom-gift-intro">Choose where you would like your e-gift card sent and add a personal touch.</p>
+    <section class="custom-gift-panel" aria-label="E-gift card customization">
+      <p class="custom-gift-amount" id="gift-amount" aria-live="polite">Selected gift card: Choose a denomination</p>
+      <h2>Who should receive the e-gift card?</h2>
+      <div class="delivery-choices">
+        <label class="delivery-choice"><input type="radio" name="delivery-choice" value="self" checked> Send it to myself</label>
+        <label class="delivery-choice"><input type="radio" name="delivery-choice" value="someone-else"> Send it to someone else</label>
+      </div>
+      <div class="delivery-details">
+        <label class="custom-gift-field" for="delivery-email">Email address for delivery
+          <input id="delivery-email" name="delivery-email" type="email" autocomplete="email" placeholder="Enter the recipient’s email address" required>
+        </label>
+        <div id="other-recipient-fields" hidden>
+          <label class="custom-gift-field" for="recipient-name">Recipient’s name
+            <input id="recipient-name" name="recipient-name" type="text" autocomplete="name" placeholder="Enter their name">
+          </label>
+          <label class="custom-gift-field" for="recipient-phone">Recipient’s mobile number (for text message)
+            <input id="recipient-phone" name="recipient-phone" type="tel" autocomplete="tel" placeholder="Enter their mobile number">
+          </label>
+          <label class="custom-gift-field" for="gift-message">Optional personal message
+            <textarea id="gift-message" name="gift-message" maxlength="200" placeholder="Write a little something special (up to 200 characters)"></textarea>
+            <span class="message-counter" id="message-counter" aria-live="polite">0 / 200 characters</span>
+          </label>
+        </div>
+      </div>
+      <p class="custom-gift-note">The personal message is optional and limited to 200 characters. A text message can only be sent once SMS delivery is connected at checkout.</p>
+    </section>
+    <div class="custom-gift-actions"><a href="./e-gift-cards.html">Back to E-Gift Cards</a></div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="./index.html#home"><span>Home</span></a>
+    <a href="./index.html#store"><span>Shop</span></a>
+    <a href="./index.html#digital"><span>Digital</span></a>
+    <a href="./e-gift-cards.html" aria-current="page"><span>E-Gift</span></a>
+    <a href="mailto:danairscozyliving@gmail.com"><span>Contact</span></a>
+  </nav>
+  <script>
+    (() => {
+      const amount = new URLSearchParams(window.location.search).get('amount');
+      const allowed = ['10', '20', '50', '100'];
+      document.getElementById('gift-amount').textContent = allowed.includes(amount)
+        ? 'Selected gift card: $' + amount
+        : 'Selected gift card: Choose a denomination';
+
+      const choices = document.querySelectorAll('input[name="delivery-choice"]');
+      const otherFields = document.getElementById('other-recipient-fields');
+      const phone = document.getElementById('recipient-phone');
+      const recipientName = document.getElementById('recipient-name');
+      const message = document.getElementById('gift-message');
+      const counter = document.getElementById('message-counter');
+
+      function updateDeliveryChoice() {
+        const sendToSomeoneElse = document.querySelector('input[name="delivery-choice"]:checked').value === 'someone-else';
+        otherFields.hidden = !sendToSomeoneElse;
+        phone.required = sendToSomeoneElse;
+        recipientName.required = sendToSomeoneElse;
+      }
+      choices.forEach(choice => choice.addEventListener('change', updateDeliveryChoice));
+      message.addEventListener('input', () => {
+        counter.textContent = message.value.length + ' / 200 characters';
+      });
+      updateDeliveryChoice();
+    })();
+  </script>
+</body>
+</html>
