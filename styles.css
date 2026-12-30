@@ -1476,14 +1476,25 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   text-shadow: none;
 }
 
-/* Approved newsletter adjustment: align the email field with the yellow
-   Add Email area and the transparent submit control with the artwork's Subscribe button. */
+/* Approved newsletter adjustment: remove the artwork's yellow Add Email outline
+   beneath the tan email field; keep the turquoise Subscribe control in place. */
 .newsletter-modal .newsletter-email-overlay {
   left: 30.2%;
   top: 74%;
   width: 41.8%;
   height: 5.9%;
   z-index: 2;
+}
+.newsletter-modal .newsletter-email-overlay input {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 12px;
+  background: #f5f2e8;
 }
 .newsletter-modal .newsletter-add-email {
   left: 30.2%;
