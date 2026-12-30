@@ -8,6 +8,38 @@
   <title>E-Gift Cards | Danair’s Cozy Living</title>
   <link rel="stylesheet" href="./styles.css?v=44">
   <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+  <style>
+    .gift-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      width: 100%;
+      margin: 1.5rem auto;
+    }
+    .gift-card-option {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(23,74,112,.07);
+    }
+    .gift-card-option img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+    .gift-card-denomination {
+      margin: 0;
+      padding: .7rem .4rem;
+      background: var(--mist-yellow);
+      color: var(--deep-blue);
+      font: 700 1.25rem Georgia, serif;
+      text-align: center;
+    }
+  </style>
 </head>
 <body class="egift-link-page">
   <header class="site-header">
@@ -29,11 +61,23 @@
     <div class="gift-page-inner">
       <p class="gift-page-kicker">A thoughtful little something</p>
       <h1>E-Gift Cards</h1>
-      <section class="gift-page-panel" aria-labelledby="gift-coming-title">
-        <div class="gift-page-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5V8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5V8Z"></path></svg>
-        </div>
-        <h2 id="gift-coming-title">Coming Soon</h2>
+      <section class="gift-card-grid" aria-label="Available e-gift card designs">
+        <article class="gift-card-option">
+          <img src="./Your%20paragraph%20text_20261229_220548_0000.png" alt="Danair’s Cozy Living e-gift card design">
+          <p class="gift-card-denomination">$10</p>
+        </article>
+        <article class="gift-card-option">
+          <img src="./Your%20paragraph%20text_20261229_220549_0001.png" alt="Danair’s Cozy Living e-gift card design">
+          <p class="gift-card-denomination">$20</p>
+        </article>
+        <article class="gift-card-option">
+          <img src="./Your%20paragraph%20text_20261229_220549_0002.png" alt="Danair’s Cozy Living e-gift card design">
+          <p class="gift-card-denomination">$50</p>
+        </article>
+        <article class="gift-card-option">
+          <img src="./Your%20paragraph%20text_20261229_220550_0003.png" alt="Danair’s Cozy Living e-gift card design">
+          <p class="gift-card-denomination">$100</p>
+        </article>
       </section>
       <div class="gift-page-actions">
         <a href="./index.html#home">Back to Home</a>
