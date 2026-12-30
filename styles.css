@@ -1487,9 +1487,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .newsletter-modal .newsletter-email-overlay input {
   position: absolute;
-  inset: -3px;
-  width: calc(100% + 6px);
-  height: calc(100% + 6px);
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
   border: 0;
   outline: 0;
   box-shadow: none;
