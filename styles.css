@@ -1452,3 +1452,16 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   transform: scale(.6);
   transform-origin: bottom center;
 }
+
+
+/* Approved newsletter tidy-up: slightly widen the yellow email field and keep its prompt inside it. */
+.newsletter-modal .newsletter-email-overlay {
+  left: 26.5%;
+  width: 47%;
+  height: 6.5%;
+}
+.newsletter-modal .newsletter-add-email {
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+}
