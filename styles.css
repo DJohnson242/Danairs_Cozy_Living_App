@@ -1482,3 +1482,10 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   height: 5.5%;
   z-index: 1;
 }
+
+
+/* Subpages: keep the approved Home storefront branding and blue bottom features on the front page only. */
+.subpage .brand,
+.subpage .bottom-nav {
+  display: none !important;
+}
