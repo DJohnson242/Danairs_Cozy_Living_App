@@ -7,22 +7,29 @@
   <meta name="description" content="Join the Danair's Cozy Living coastal community for updates, inspiration and new arrivals.">
   <title>Subscribe | Danair's Cozy Living</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=56">
+  <link rel="stylesheet" href="./styles.css?v=57">
   <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
 </head>
 <body class="subpage subscribe-page">
   <main class="subscribe-page-main">
     <section class="subscribe-page-panel" aria-labelledby="subscribe-title">
-      <img class="subscribe-page-artwork" src="./Join%20our%20little%20coastal%20community._20261231_084548_0000.png" alt="Join our little coastal community — Danair's Cozy Living">
+      <img class="subscribe-page-artwork" src="./Join%20our%20little%20coastal%20community._20261231_084548_0000.png?v=58" alt="Join our little coastal community — Danair's Cozy Living">
       <h1 id="subscribe-title">Stay Connected</h1>
       <p class="subscribe-page-lead">A little coastal comfort, delivered to your inbox.</p>
       <p class="subscribe-page-copy">Join our newsletter for updates, new arrivals, special offers and a little inspiration from Danair's Cozy Living.</p>
-      <a class="subscribe-page-button" href="./index.html#newsletter-signup">Subscribe 💌</a>
+      <form class="subscribe-page-form" id="newsletter-form">
+        <label class="subscribe-page-label" for="newsletter-email">Email address</label>
+        <input class="subscribe-page-email" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required maxlength="254">
+        <button class="subscribe-page-submit" type="submit">Subscribe 💌</button>
+        <p class="subscribe-page-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+      </form>
       <p class="subscribe-page-privacy">We respect your inbox and your privacy.</p>
     </section>
   </main>
   <nav class="bottom-nav" aria-label="Page navigation">
     <a class="return-home-link" href="./index.html">Return Home</a>
   </nav>
+  <script type="module" src="./supabase-client.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
