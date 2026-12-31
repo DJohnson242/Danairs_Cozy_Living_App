@@ -1958,3 +1958,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   inset: 0;
 }
+
+
+/* Small newsletter adjustment: raise Subscribe so it clears the bottom emoji artwork. */
+.newsletter-backdrop .newsletter-submit {
+  top: 81.5%;
+}
