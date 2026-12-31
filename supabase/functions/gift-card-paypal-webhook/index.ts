@@ -47,10 +47,10 @@ async function paypalToken(baseUrl: string): Promise<string> {
   if (!response.ok) throw new Error("PayPal authentication failed.");
   return (await response.json()).access_token;
 }
-async function sendRecipientEmail(to: string, name: string | null, amount: number, message: string | null, token: string, captureId: string) {
+function escapeHtml(value: string): string { return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\\\"", "&quot;").replaceAll("\\'", "&#39;"); }\nasync function sendRecipientEmail(to: string, name: string | null, amount: number, message: string | null, token: string, captureId: string) {
   const appUrl = (Deno.env.get("PUBLIC_APP_URL") || "https://djohnson242.github.io/Danairs_Cozy_Living_App").replace(/\/$/, "");
   const claimUrl = `${appUrl}/gift-card-redeem.html?token=${encodeURIComponent(token)}`;
-  const greeting = name ? `Hello ${name},` : "Hello,";
+  const greeting = name ? `Hello ${escapeHtml(name)},` : "Hello,";
   const personal = message ? `<p style="white-space:pre-wrap">${message.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</p>` : "";
   const html = `<div style="font-family:Georgia,serif;color:#174A70;max-width:560px;margin:auto"><h1 style="color:#0B4F50">A little coastal kindness for you</h1><p>${greeting}</p><p>You’ve received a $ ${amount.toFixed(2)} Danair’s Cozy Living e-gift card.</p>${personal}<p><a href="${claimUrl}" style="display:inline-block;background:#f5e8a6;color:#174A70;padding:13px 22px;border-radius:24px;text-decoration:none;font-weight:bold">View your e-gift card</a></p><p>This private link is for you. Keep it safe and do not forward it.</p><p>With warmth,<br>Danair’s Cozy Living</p></div>`;
   const response = await fetch("https://api.resend.com/emails", {
