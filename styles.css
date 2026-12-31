@@ -1520,13 +1520,13 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   content: "";
   display: block;
   position: absolute;
-  left: 29%;
-  top: 73.2%;
-  width: 44%;
-  height: 7.5%;
+  left: 28%;
+  top: 72.5%;
+  width: 46%;
+  height: 9%;
   background: #fffde8;
   border: 0;
   border-radius: 0;
-  z-index: 9999;
+  z-index: 999999;
   pointer-events: none;
 }
