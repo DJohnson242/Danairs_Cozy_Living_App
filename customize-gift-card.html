@@ -25,6 +25,8 @@
     .delivery-details { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .4rem; }
     .message-counter { text-align: right; color: var(--deep-blue); font-size: .85rem; font-weight: 400; }
     .custom-gift-note { font-size: .9rem; color: var(--deep-blue); margin: .8rem 0 0; }
+    .custom-gift-checkout { display:block; width:100%; margin-top:1rem; border:0; border-radius:2rem; padding:.9rem 1rem; background:var(--mist-yellow); color:var(--deep-blue); font:700 1rem Georgia,serif; cursor:pointer; }
+    .custom-gift-checkout:disabled { opacity:.65; cursor:wait; }
     .custom-gift-actions { display: flex; justify-content: center; margin-top: 1.2rem; }
     .custom-gift-actions a { display: inline-block; padding: .75rem 1.1rem; border-radius: 2rem; background: var(--mist-yellow); color: var(--deep-blue); text-decoration: none; font-weight: 700; }
     [hidden] { display: none !important; }
@@ -62,6 +64,11 @@
         </div>
       </div>
       <p class="custom-gift-note">The personal message is optional and limited to 200 characters. A text message can only be sent once SMS delivery is connected at checkout.</p>
+      <label class="custom-gift-field" for="sender-email">Your email address
+        <input id="sender-email" name="sender-email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+      </label>
+      <button class="custom-gift-checkout" id="gift-checkout" type="button">Continue to secure checkout</button>
+      <p id="gift-checkout-feedback" class="custom-gift-note" role="status" aria-live="polite"></p>
     </section>
     <div class="custom-gift-actions"><a href="./e-gift-cards.html">Back to E-Gift Cards</a></div>
   </main>
@@ -95,6 +102,53 @@
         counter.textContent = message.value.length + ' / 200 characters';
       });
       updateDeliveryChoice();
+
+      const checkoutButton = document.getElementById('gift-checkout');
+      const feedback = document.getElementById('gift-checkout-feedback');
+      checkoutButton.addEventListener('click', async () => {
+        const selectedAmount = new URLSearchParams(window.location.search).get('amount');
+        const selectedChoice = document.querySelector('input[name="delivery-choice"]:checked').value;
+        const deliveryEmail = document.getElementById('delivery-email').value.trim();
+        const senderEmail = document.getElementById('sender-email').value.trim();
+        if (!allowed.includes(selectedAmount)) {
+          feedback.textContent = 'Please choose a valid gift-card amount.';
+          return;
+        }
+        if (!deliveryEmail || !document.getElementById('delivery-email').checkValidity() ||
+            !senderEmail || !document.getElementById('sender-email').checkValidity()) {
+          feedback.textContent = 'Please enter valid email addresses before continuing.';
+          return;
+        }
+        if (selectedChoice === 'someone-else' && (!recipientName.value.trim() || !phone.value.trim())) {
+          feedback.textContent = 'Please enter the recipient’s name and mobile number.';
+          return;
+        }
+        const client = window.danairsSupabase;
+        if (!client) {
+          feedback.textContent = 'Checkout is not available yet. Please try again shortly.';
+          return;
+        }
+        checkoutButton.disabled = true;
+        feedback.textContent = 'Preparing your secure checkout…';
+        try {
+          const { data, error } = await client.functions.invoke('gift-card-create-order', {
+            body: {
+              amount: Number(selectedAmount),
+              deliveryChoice: selectedChoice,
+              recipientEmail: deliveryEmail,
+              recipientName: recipientName.value.trim(),
+              recipientPhone: phone.value.trim(),
+              senderEmail,
+              giftMessage: message.value.trim()
+            }
+          });
+          if (error || !data?.approvalUrl) throw new Error(data?.error || 'Unable to start checkout.');
+          window.location.assign(data.approvalUrl);
+        } catch (error) {
+          feedback.textContent = error?.message || 'Unable to start checkout. Please try again.';
+          checkoutButton.disabled = false;
+        }
+      });
     })();
   </script>
 </body>
