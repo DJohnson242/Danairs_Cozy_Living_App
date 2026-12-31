@@ -1,4 +1,4 @@
-const CACHE_NAME = "danairs-cozy-living-shell-v57";
+const CACHE_NAME = "danairs-cozy-living-shell-v58";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const APP_SHELL = [
   "./styles.css?v=54",
   "./app.js",
   "./Join%20our%20little%20coastal%20community._20261231_002837_0000.pdf",
-  "./Join%20our%20little%20coastal%20community._20261231_084548_0000.png",
+  "./Join%20our%20little%20coastal%20community._20261231_084548_0000.png?v=58",
   "./supabase-client.js",
   "./manifest.webmanifest",
   "./Untitled%20design.png",
