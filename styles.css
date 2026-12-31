@@ -1838,20 +1838,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-modal .newsletter-image-wrap::after { display: none; }
 
 
-/* User-approved: remove the Back Home button from every subpage; leave all page content and the Home screen navigation unchanged. */
-.subpage .bottom-nav {
-  display: none !important;
-}
-
-
-/* Approved correction: keep subpage Return Home controls hidden and let the newsletter artwork fit the phone viewport without flattening. */
-.subpage .bottom-nav,
-.subpage .bottom-nav > .return-home-link,
-.subpage .cart-back,
-.subpage .policy-back {
-  display: none !important;
-}
-
+/* Subpage navigation: retain the approved single light-green Return Home control. */
 .newsletter-modal {
   position: fixed;
   top: 50%;
