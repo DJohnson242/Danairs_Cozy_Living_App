@@ -134,6 +134,80 @@ if (window.danairsSupabase) {
   );
 }
 
-// APPROVED NEWSLETTER POP-UP
-// One artwork, with the email field and Subscribe action directly on the artwork.
+// Newsletter sign-up: original artwork stays untouched; only the overlaid form is interactive.
+const newsletterBackdrop = document.querySelector("#newsletter-backdrop");
+const newsletterForm = document.querySelector("#newsletter-form");
+const newsletterClose = document.querySelector("#newsletter-close");
+const newsletterEmail = document.querySelector("#newsletter-email");
+const newsletterFeedback = document.querySelector("#newsletter-feedback");
 
+function closeNewsletter() {
+  if (!newsletterBackdrop) return;
+  newsletterBackdrop.hidden = true;
+  document.body.classList.remove("newsletter-open");
+}
+
+function openNewsletter() {
+  if (!newsletterBackdrop) return;
+  newsletterBackdrop.hidden = false;
+  document.body.classList.add("newsletter-open");
+  window.setTimeout(() => newsletterEmail?.focus(), 100);
+}
+
+if (newsletterBackdrop) {
+  window.setTimeout(() => {
+    if (!sessionStorage.getItem("danairNewsletterDismissed")) openNewsletter();
+  }, 1200);
+  newsletterClose?.addEventListener("click", () => {
+    sessionStorage.setItem("danairNewsletterDismissed", "1");
+    closeNewsletter();
+  });
+  newsletterBackdrop.addEventListener("click", (event) => {
+    if (event.target === newsletterBackdrop) {
+      sessionStorage.setItem("danairNewsletterDismissed", "1");
+      closeNewsletter();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !newsletterBackdrop.hidden) {
+      sessionStorage.setItem("danairNewsletterDismissed", "1");
+      closeNewsletter();
+    }
+  });
+}
+
+newsletterForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = newsletterEmail.value.trim().toLowerCase();
+  const submitButton = newsletterForm.querySelector("button[type=submit]");
+  if (!email || !newsletterEmail.checkValidity()) {
+    newsletterEmail.reportValidity();
+    return;
+  }
+  if (!window.danairsSupabase) {
+    newsletterFeedback.textContent = "Sign-up is temporarily unavailable. Please try again shortly.";
+    return;
+  }
+  submitButton.disabled = true;
+  newsletterFeedback.textContent = "Adding you to our coastal community…";
+  try {
+    const { error } = await window.danairsSupabase
+      .from("newsletter_subscribers")
+      .insert({ email });
+    if (error && error.code === "23505") {
+      newsletterFeedback.textContent = "You’re already on our list. Thank you!";
+      newsletterForm.reset();
+      return;
+    }
+    if (error) throw error;
+    newsletterFeedback.textContent = "Thank you! You’re part of our coastal community.";
+    newsletterForm.reset();
+    sessionStorage.setItem("danairNewsletterDismissed", "1");
+    window.setTimeout(closeNewsletter, 2200);
+  } catch (error) {
+    console.error("Newsletter sign-up failed:", error);
+    newsletterFeedback.textContent = "We couldn’t complete your sign-up. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
