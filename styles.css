@@ -1830,3 +1830,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .newsletter-modal .newsletter-add-email { font-size: 12px; }
   .newsletter-modal .newsletter-feedback { font-size: 11px; }
 }
+
+
+/* New Canva newsletter artwork: keep the approved pop-up size and form styling; place controls in the clear space above the bottom illustrations. */
+.newsletter-modal .newsletter-add-email { top: 57.5%; }
+.newsletter-modal .newsletter-email-overlay { top: 64%; }
+.newsletter-modal .newsletter-image-wrap::after { display: none; }
