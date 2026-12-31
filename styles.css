@@ -1934,3 +1934,27 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   color: #174a70;
   font: 700 12px/1.3 Arial,sans-serif;
 }
+
+
+/* Newsletter artwork loading correction: use the image's natural proportions.
+   The original artwork remains unchanged; the sign-up form stays layered above it. */
+.newsletter-backdrop .newsletter-artwork-wrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.newsletter-backdrop .newsletter-artwork {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.newsletter-backdrop .newsletter-form {
+  position: absolute;
+  inset: 0;
+}
