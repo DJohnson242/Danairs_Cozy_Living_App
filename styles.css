@@ -1560,3 +1560,128 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 2px 8px rgba(49,91,59,.12);
 }
 .subpage .bottom-nav > .return-home-link svg { display: none; }
+
+
+/* Contact pages — new isolated components using the approved Cozy Living palette. */
+.contact-page {
+  width: min(92%, 680px);
+  min-height: calc(100vh - 220px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 3rem) 0 2rem;
+  color: var(--ink);
+  text-align: center;
+}
+.contact-page h1 {
+  margin: 0 0 .65rem;
+  color: var(--deep-blue);
+  font: 700 clamp(2rem, 7vw, 2.7rem)/1.15 Georgia, serif;
+}
+.contact-intro {
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+  color: var(--deep-blue);
+}
+.contact-options {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.contact-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--mist-yellow);
+  color: var(--deep-blue);
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(23,74,112,.07);
+}
+.contact-option:nth-child(2) { background: var(--mist-blue); }
+.contact-option-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.78);
+}
+.contact-option-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-option strong { display: block; font: 700 1.15rem Georgia, serif; }
+.contact-option small { display: block; margin-top: .2rem; font: .9rem/1.4 Arial, sans-serif; }
+.contact-form-panel {
+  margin: 1.25rem 0;
+  padding: clamp(1.1rem, 5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--mist-yellow);
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(23,74,112,.07);
+}
+.contact-form-panel label {
+  display: block;
+  margin: .9rem 0 .35rem;
+  color: var(--deep-blue);
+  font: 700 .98rem Georgia, serif;
+}
+.contact-form-panel input,
+.contact-form-panel textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: .75rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--white);
+  color: var(--deep-blue);
+  font: 1rem Arial, sans-serif;
+}
+.contact-form-panel textarea { min-height: 145px; resize: vertical; }
+.contact-submit {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 1.15rem;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mist-yellow);
+  color: var(--deep-blue);
+  font: 700 1.05rem Georgia, serif;
+  box-shadow: 0 2px 8px rgba(23,74,112,.1);
+  cursor: pointer;
+}
+.contact-submit:disabled { opacity: .65; cursor: wait; }
+.contact-privacy {
+  margin: .85rem 0 0;
+  color: var(--deep-blue);
+  font: .82rem/1.45 Arial, sans-serif;
+  text-align: center;
+}
+.contact-feedback {
+  min-height: 1.5rem;
+  margin: .8rem 0 0;
+  color: var(--deep-blue);
+  font: .95rem/1.4 Arial, sans-serif;
+  text-align: center;
+}
+.contact-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
