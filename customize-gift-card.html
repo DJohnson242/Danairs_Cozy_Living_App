@@ -63,7 +63,11 @@
       </div>
       <p class="custom-gift-note">The personal message is optional and limited to 200 characters. A text message can only be sent once SMS delivery is connected at checkout.</p>
     </section>
-    <div class="custom-gift-actions"><a href="./e-gift-cards.html">Back to E-Gift Cards</a></div>
+    <div class="custom-gift-actions" style="gap:.7rem;flex-wrap:wrap">
+      <button id="gift-checkout-button" type="button" style="border:0;cursor:pointer;font:700 1rem Georgia,serif;padding:.85rem 1.2rem;border-radius:2rem;background:var(--mist-yellow);color:var(--deep-blue)">Pay with PayPal &amp; Send Gift Card</button>
+      <a href="./e-gift-cards.html">Back to E-Gift Cards</a>
+    </div>
+    <p id="gift-checkout-feedback" role="status" aria-live="polite" style="text-align:center;color:var(--deep-blue);min-height:1.5em"></p>
   </main>
 
   <script>
@@ -92,6 +96,70 @@
         counter.textContent = message.value.length + ' / 200 characters';
       });
       updateDeliveryChoice();
+
+      const checkoutButton = document.getElementById('gift-checkout-button');
+      const feedback = document.getElementById('gift-checkout-feedback');
+      const params = new URLSearchParams(window.location.search);
+      const selectedAmount = params.get('amount');
+      const supabaseUrl = 'https://ogikrsywwxmelqypgjug.supabase.co';
+      const publishableKey = 'sb_publishable_8UVnVl_pIs2VZaddsnVIvA_SlsZJLic';
+      const paymentEndpoint = supabaseUrl + '/functions/v1/gift-card-payments';
+
+      async function callGiftPayment(payload) {
+        const response = await fetch(paymentEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': publishableKey },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'We could not complete that step. Please try again.');
+        return result;
+      }
+
+      checkoutButton.addEventListener('click', async () => {
+        if (!['10', '20', '50', '100'].includes(selectedAmount)) {
+          feedback.textContent = 'Please return to E-Gift Cards and choose an amount first.';
+          return;
+        }
+        const email = document.getElementById('delivery-email');
+        const sendToSomeoneElse = document.querySelector('input[name="delivery-choice"]:checked').value === 'someone-else';
+        const recipientName = document.getElementById('recipient-name');
+        if (!email.reportValidity()) return;
+        if (sendToSomeoneElse && !recipientName.reportValidity()) return;
+        checkoutButton.disabled = true;
+        feedback.textContent = 'Preparing your secure PayPal checkout…';
+        try {
+          const result = await callGiftPayment({
+            action: 'create',
+            amount: selectedAmount,
+            email: email.value,
+            name: sendToSomeoneElse ? recipientName.value : '',
+            message: sendToSomeoneElse ? message.value : ''
+          });
+          if (!result.approvalUrl) throw new Error('PayPal did not provide a checkout link.');
+          window.location.assign(result.approvalUrl);
+        } catch (error) {
+          feedback.textContent = error.message || 'Checkout is temporarily unavailable.';
+          checkoutButton.disabled = false;
+        }
+      });
+
+      if (params.get('payment') === 'approved' && params.get('token')) {
+        checkoutButton.disabled = true;
+        feedback.textContent = 'Confirming your PayPal payment and sending the gift card…';
+        callGiftPayment({ action: 'capture', paypalOrderId: params.get('token') })
+          .then(result => {
+            feedback.textContent = result.message || 'Your gift card has been emailed.';
+            checkoutButton.hidden = true;
+            history.replaceState({}, '', window.location.pathname + '?amount=' + encodeURIComponent(selectedAmount || ''));
+          })
+          .catch(error => {
+            feedback.textContent = error.message || 'We could not confirm your payment. Please contact us before trying again.';
+            checkoutButton.disabled = false;
+          });
+      } else if (params.get('payment') === 'cancelled') {
+        feedback.textContent = 'Your PayPal checkout was cancelled. No gift card was issued.';
+      }
     })();
   </script>
 </body>
