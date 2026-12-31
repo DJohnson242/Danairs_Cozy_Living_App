@@ -1842,3 +1842,42 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .subpage .bottom-nav {
   display: none !important;
 }
+
+
+/* Approved correction: keep subpage Return Home controls hidden and let the newsletter artwork fit the phone viewport without flattening. */
+.subpage .bottom-nav,
+.subpage .bottom-nav > .return-home-link,
+.subpage .cart-back,
+.subpage .policy-back {
+  display: none !important;
+}
+
+.newsletter-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  width: min(94vw, 560px);
+  max-width: 560px;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+.newsletter-modal .newsletter-card,
+.newsletter-modal .newsletter-image-wrap {
+  height: auto;
+  min-height: 0;
+}
+.newsletter-modal .newsletter-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
