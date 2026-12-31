@@ -47,7 +47,9 @@ async function paypalToken(baseUrl: string): Promise<string> {
   if (!response.ok) throw new Error("PayPal authentication failed.");
   return (await response.json()).access_token;
 }
-function escapeHtml(value: string): string { return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\\\"", "&quot;").replaceAll("\\'", "&#39;"); }\nasync function sendRecipientEmail(to: string, name: string | null, amount: number, message: string | null, token: string, captureId: string) {
+function escapeHtml(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
   const appUrl = (Deno.env.get("PUBLIC_APP_URL") || "https://djohnson242.github.io/Danairs_Cozy_Living_App").replace(/\/$/, "");
   const claimUrl = `${appUrl}/gift-card-redeem.html?token=${encodeURIComponent(token)}`;
   const greeting = name ? `Hello ${escapeHtml(name)},` : "Hello,";
