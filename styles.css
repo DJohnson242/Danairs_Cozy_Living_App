@@ -1915,3 +1915,22 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   .newsletter-submit { min-height: 36px; font-size: 14px; }
   .newsletter-feedback { font-size: 10px; }
 }
+
+/* Final positioning overrides for the newsletter dialog container. */
+.newsletter-backdrop .newsletter-modal {
+  position: relative;
+  top: auto; left: auto; right: auto; bottom: auto;
+  margin: 0;
+  transform: none;
+  overflow: visible;
+}
+.newsletter-modal .newsletter-feedback {
+  top: auto;
+  bottom: 1%;
+  left: 8%;
+  right: 8%;
+  height: auto;
+  min-height: 1.3em;
+  color: #174a70;
+  font: 700 12px/1.3 Arial,sans-serif;
+}
