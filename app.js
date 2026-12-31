@@ -205,3 +205,13 @@ newsletterForm?.addEventListener("submit", async (event) => {
     if (newsletterSubmit) newsletterSubmit.disabled = false;
   }
 });
+
+
+// Approved storefront update: open the existing newsletter pop-up from the side menu.
+const newsletterMenuLink = document.querySelector(".menu-newsletter-link");
+newsletterMenuLink?.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (newsletterModal && !newsletterModal.open) {
+    newsletterModal.show();
+  }
+});
