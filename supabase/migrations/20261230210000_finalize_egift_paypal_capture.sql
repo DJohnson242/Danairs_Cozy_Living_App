@@ -105,3 +105,34 @@ $$;
 
 revoke all on function public.finalize_egift_paypal_capture(text,text,text,text,numeric,text,text,text,timestamptz,text) from public, anon, authenticated;
 grant execute on function public.finalize_egift_paypal_capture(text,text,text,text,numeric,text,text,text,timestamptz,text) to service_role;
+
+
+alter table public.gift_card_checkout_details
+  add column if not exists redemption_claimed_at timestamptz;
+
+create or replace function public.claim_egift_redemption(p_token_hash text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_payload text;
+begin
+  update public.gift_card_checkout_details
+  set redemption_claimed_at = now(), updated_at = now()
+  where redemption_token_hash = p_token_hash
+    and redemption_token_expires_at > now()
+    and redemption_claimed_at is null
+    and gift_card_id is not null
+  returning delivery_payload_encrypted into v_payload;
+
+  if v_payload is null then
+    raise exception 'This gift-card link is invalid, expired, or has already been used.';
+  end if;
+  return v_payload;
+end;
+$$;
+
+revoke all on function public.claim_egift_redemption(text) from public, anon, authenticated;
+grant execute on function public.claim_egift_redemption(text) to service_role;
