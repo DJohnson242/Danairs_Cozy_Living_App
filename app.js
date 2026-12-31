@@ -160,7 +160,7 @@ if (newsletterModal) {
   if (!alreadyDismissed) {
     window.setTimeout(() => {
       if (!newsletterModal.open) {
-        newsletterModal.show();
+        newsletterModal.showModal();
         newsletterAutoCloseTimer = window.setTimeout(closeNewsletterModal, 30000);
       }
     }, 1800);
@@ -230,6 +230,6 @@ const newsletterMenuLink = document.querySelector(".menu-newsletter-link");
 newsletterMenuLink?.addEventListener("click", (event) => {
   event.preventDefault();
   if (newsletterModal && !newsletterModal.open) {
-    newsletterModal.show();
+    newsletterModal.showModal();
   }
 });
