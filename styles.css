@@ -1703,14 +1703,24 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .store-socials {
   width: min(92%, 760px);
   margin: 1.25rem auto calc(1.25rem + 82px);
-  padding: 1.15rem 1rem;
+  padding: 1.4rem clamp(1.35rem, 5vw, 2rem);
   border-radius: 1rem;
-  background: #E3F4FC;
+  background: var(--mist-blue);
   color: var(--deep-blue);
   text-align: center;
 }
-.store-socials h2 { margin: 0 0 .4rem; font: 600 1.2rem Georgia, serif; }
-.store-socials p { margin: 0 0 .9rem; font: .9rem/1.5 Arial, sans-serif; }
+.store-socials h2 {
+  margin: 0 0 .5rem;
+  color: var(--ink);
+  font: 700 1.3rem/1.2 Georgia, serif;
+}
+.store-socials p {
+  width: min(100%, 34rem);
+  margin: 0 auto 1rem;
+  padding-inline: .15rem;
+  color: var(--deep-blue);
+  font: 1rem/1.5 Georgia, "Times New Roman", serif;
+}
 .store-social-links {
   display: flex;
   flex-wrap: wrap;
@@ -1724,9 +1734,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   padding: .55rem .8rem;
-  border: 1px solid rgba(23,74,112,.22);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--mist-yellow);
   color: var(--deep-blue);
-  font: 600 .85rem Arial, sans-serif;
+  font: 600 .9rem Georgia, "Times New Roman", serif;
 }
