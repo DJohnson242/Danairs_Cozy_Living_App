@@ -1970,3 +1970,69 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-backdrop .newsletter-submit {
   top: 78.5%;
 }
+
+
+/* Dedicated Subscribe page — follows the approved coastal app palette and typography. */
+.subscribe-page-main {
+  width: min(92%, 680px);
+  min-height: calc(100vh - 150px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 3rem) 0 2rem;
+  display: grid;
+  align-items: center;
+}
+.subscribe-page-panel {
+  padding: clamp(1.1rem, 5vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--mist-blue);
+  color: var(--deep-blue);
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(23,74,112,.07);
+}
+.subscribe-page-artwork {
+  display: block;
+  width: min(100%, 390px);
+  max-height: 340px;
+  margin: 0 auto 1.15rem;
+  object-fit: contain;
+  border-radius: .85rem;
+}
+.subscribe-page-panel h1 {
+  margin: .2rem 0 .5rem;
+  color: var(--deep-blue);
+  font: 700 clamp(2rem, 7vw, 2.7rem)/1.15 Georgia, serif;
+}
+.subscribe-page-lead {
+  margin: 0 auto .8rem;
+  color: var(--deep-blue);
+  font: italic 1.12rem/1.4 Georgia, serif;
+}
+.subscribe-page-copy {
+  max-width: 34rem;
+  margin: 0 auto 1.25rem;
+  color: var(--deep-blue);
+  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+}
+.subscribe-page-button {
+  display: flex;
+  width: min(100%, 360px);
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: .8rem 1.2rem;
+  border-radius: 999px;
+  background: #0B4F50;
+  color: #FFFFFF;
+  text-decoration: none;
+  font: 700 1rem Arial, sans-serif;
+  box-shadow: 0 3px 9px rgba(23,74,112,.12);
+}
+.subscribe-page-button:hover,
+.subscribe-page-button:focus-visible { background: #083F40; }
+.subscribe-page-privacy {
+  margin: .9rem 0 0;
+  color: var(--deep-blue);
+  font: .82rem/1.45 Arial, sans-serif;
+}
