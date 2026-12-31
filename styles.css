@@ -1687,19 +1687,6 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Approved storefront update: newsletter moved to the side menu; social links reserved at the storefront bottom. */
-.menu-newsletter-link {
-  display: block;
-  margin-top: .25rem;
-  padding: .75rem .8rem;
-  border-radius: .5rem;
-  color: var(--deep-blue);
-  background: var(--mist-yellow);
-  text-decoration: none;
-  font: 600 .9rem Arial, sans-serif;
-}
-.menu-newsletter-link:hover,
-.menu-newsletter-link:focus-visible { background: #F7E9A8; }
 .store-socials {
   width: min(92%, 760px);
   margin: 1.25rem auto calc(1.25rem + 82px);
