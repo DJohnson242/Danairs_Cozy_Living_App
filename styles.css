@@ -1135,8 +1135,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 .account-tabs button[aria-pressed="true"], .account-action.primary, .cart-action.primary {
-  background: #0B4F50;
-  color: #FFFFFF;
+  background: var(--mist-yellow);
+  color: var(--deep-blue);
+  border: 1px solid var(--border);
 }
 .account-form { display: grid; gap: .8rem; }
 .account-form label {
@@ -1149,7 +1150,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   min-height: 46px;
   padding: .7rem .8rem;
-  border: 1px solid #B8D2E2;
+  border: 1px solid var(--border);
   border-radius: .65rem;
   background: #FFFFFF;
   color: var(--ink);
@@ -1191,7 +1192,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   height: 76px;
   object-fit: contain;
   border-radius: .65rem;
-  background: #F5FAFC;
+  background: var(--mist-blue);
 }
 .cart-product h3, .cart-line h3 { margin: 0 0 .2rem; color: var(--deep-blue); font-size: 1rem; }
 .cart-product p, .cart-line p { margin: .15rem 0; }
@@ -1208,7 +1209,7 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .cart-quantity { display: flex; align-items: center; gap: .45rem; margin-top: .4rem; }
 .cart-summary { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--border); }
 .cart-total { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.15rem; font-weight: 700; }
-.cart-note { color: #526D80; font-size: .9rem; }
+.cart-note { color: var(--deep-blue); font-size: .9rem; }
 .cart-empty { padding: 1.2rem .4rem; text-align: center; }
 .cart-empty p { margin: .3rem 0 .8rem; }
 .cart-page .cart-intro,
