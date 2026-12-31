@@ -177,32 +177,50 @@ newsletterModal?.addEventListener("cancel", () => {
 
 newsletterForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (!newsletterForm.reportValidity()) return;
+
   const email = newsletterEmail?.value.trim().toLowerCase();
   const client = window.danairsSupabase;
 
   if (!email || !client) {
-    if (newsletterFeedback) newsletterFeedback.textContent = "Please try again in a moment.";
+    if (newsletterFeedback) newsletterFeedback.textContent = "Please wait a moment and try again.";
     return;
   }
 
-  if (newsletterSubmit) newsletterSubmit.disabled = true;
+  if (newsletterSubmit) {
+    newsletterSubmit.disabled = true;
+    newsletterSubmit.textContent = "Submitting…";
+  }
+  if (newsletterFeedback) newsletterFeedback.textContent = "";
 
   try {
+    // The public Supabase policy permits visitors to insert only the email column.
+    // Consent and subscription metadata are assigned by trusted database defaults.
     const { error } = await client
       .from("newsletter_subscribers")
-      .insert({ email, source: "website-newsletter" });
+      .insert({ email });
 
-    if (error && error.code !== "23505") throw error;
+    if (error && error.code === "23505") {
+      if (newsletterFeedback) newsletterFeedback.textContent = "This email has already been submitted. Thank you!";
+    } else if (error) {
+      throw error;
+    } else if (newsletterFeedback) {
+      newsletterFeedback.textContent = "Thank you for subscribing!";
+    }
 
-    if (newsletterFeedback) newsletterFeedback.textContent = "Thank you😊";
     if (newsletterEmail) newsletterEmail.disabled = true;
+    if (newsletterSubmit) newsletterSubmit.textContent = "Subscribed";
     try { sessionStorage.setItem("danairNewsletterDismissed", "yes"); } catch (_) {}
     if (newsletterAutoCloseTimer) window.clearTimeout(newsletterAutoCloseTimer);
-    window.setTimeout(() => newsletterModal?.close(), 1800);
+    window.setTimeout(() => newsletterModal?.close(), 2200);
   } catch (error) {
     if (newsletterFeedback) newsletterFeedback.textContent = "We couldn't complete your subscription. Please try again.";
     console.error("Newsletter subscription failed:", error);
-    if (newsletterSubmit) newsletterSubmit.disabled = false;
+    if (newsletterSubmit) {
+      newsletterSubmit.disabled = false;
+      newsletterSubmit.textContent = "Subscribe";
+    }
   }
 });
 
