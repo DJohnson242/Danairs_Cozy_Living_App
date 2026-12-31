@@ -94,7 +94,7 @@
       function updateDeliveryChoice() {
         const sendToSomeoneElse = document.querySelector('input[name="delivery-choice"]:checked').value === 'someone-else';
         otherFields.hidden = !sendToSomeoneElse;
-        phone.required = sendToSomeoneElse;
+        phone.required = false;
         recipientName.required = sendToSomeoneElse;
       }
       choices.forEach(choice => choice.addEventListener('change', updateDeliveryChoice));
@@ -119,8 +119,8 @@
           feedback.textContent = 'Please enter valid email addresses before continuing.';
           return;
         }
-        if (selectedChoice === 'someone-else' && (!recipientName.value.trim() || !phone.value.trim())) {
-          feedback.textContent = 'Please enter the recipient’s name and mobile number.';
+        if (selectedChoice === 'someone-else' && !recipientName.value.trim()) {
+          feedback.textContent = 'Please enter the recipient’s name.';
           return;
         }
         const client = window.danairsSupabase;
@@ -137,7 +137,6 @@
               deliveryChoice: selectedChoice,
               recipientEmail: deliveryEmail,
               recipientName: recipientName.value.trim(),
-              recipientPhone: phone.value.trim(),
               senderEmail,
               giftMessage: message.value.trim()
             }
