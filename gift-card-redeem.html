@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0788D0">
+  <title>Your E-Gift Card | Danair’s Cozy Living</title>
+  <link rel="stylesheet" href="./styles.css?v=46">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+  <style>
+    .claim-page{max-width:620px;margin:0 auto;padding:2rem 1rem 6rem}
+    .claim-panel{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:0 4px 14px rgba(23,74,112,.07);text-align:center}
+    .claim-panel h1,.claim-panel h2{color:var(--deep-blue)}
+    .claim-code{margin:1.2rem 0;padding:1rem;border-radius:.75rem;background:var(--mist-yellow);color:var(--deep-blue);font:700 1.4rem Georgia,serif;overflow-wrap:anywhere}
+    .claim-message{color:var(--deep-blue)}
+    .claim-back{display:inline-block;margin-top:1rem;padding:.75rem 1.1rem;border-radius:2rem;background:var(--mist-yellow);color:var(--deep-blue);text-decoration:none;font-weight:700}
+  </style>
+  <script type="module" src="./supabase-client.js"></script>
+</head>
+<body class="subpage">
+  <main class="claim-page">
+    <section class="claim-panel">
+      <p class="claim-message">A thoughtful little something</p>
+      <h1>Your E-Gift Card</h1>
+      <p id="claim-status" class="claim-message" role="status" aria-live="polite">Opening your private gift-card link…</p>
+      <div id="claim-result" hidden>
+        <h2>Your gift-card code</h2>
+        <p id="claim-code" class="claim-code"></p>
+        <p class="claim-message">Keep this code safe. It can be used when gift-card redemption is available at checkout.</p>
+        <button id="copy-code" class="claim-back" type="button">Copy gift-card code</button>
+      </div>
+      <a class="claim-back" href="./index.html">Return to Danair’s Cozy Living</a>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const status = document.getElementById("claim-status");
+      const result = document.getElementById("claim-result");
+      const codeNode = document.getElementById("claim-code");
+      const token = new URLSearchParams(location.search).get("token");
+      async function openGiftCard() {
+        if (!token) { status.textContent = "This gift-card link is missing or invalid."; return; }
+        try {
+          if (!window.danairsSupabase) {
+            await new Promise((resolve, reject) => {
+              const timeout = setTimeout(() => reject(new Error("Please refresh and try again.")), 8000);
+              window.addEventListener("danairs:supabase-ready", () => { clearTimeout(timeout); resolve(); }, { once: true });
+            });
+          }
+          const { data, error } = await window.danairsSupabase.functions.invoke("gift-card-claim", { body: { token } });
+          if (error || !data?.code) throw new Error(data?.error || "This link may have already been used.");
+          codeNode.textContent = data.code;
+          result.hidden = false;
+          status.textContent = "Your gift card is ready. This private link can only be opened once.";
+          history.replaceState({}, document.title, location.pathname);
+        } catch (error) {
+          status.textContent = error?.message || "This gift-card link is invalid, expired, or has already been used.";
+        }
+      }
+      document.getElementById("copy-code").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(codeNode.textContent); status.textContent = "Gift-card code copied."; }
+        catch { status.textContent = "Please select and copy the code above."; }
+      });
+      openGiftCard();
+    })();
+  </script>
+</body>
+</html>
