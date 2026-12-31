@@ -154,26 +154,19 @@ function openNewsletter() {
   window.setTimeout(() => newsletterEmail?.focus(), 100);
 }
 
-// Add a Subscribe shortcut to the existing top-right menu.
-// It reuses the approved newsletter popup and its existing sign-up form.
+// Add the dedicated Subscribe page to the existing top-right menu.
 const menuPanel = document.querySelector(".menu-panel");
 const shopMenuLink = menuPanel?.querySelector('a[href="#store"]');
-if (menuPanel && shopMenuLink && !menuPanel.querySelector("[data-open-newsletter]")) {
+if (menuPanel && shopMenuLink && !menuPanel.querySelector('a[href="./subscribe.html"]')) {
   const subscribeMenuLink = document.createElement("a");
-  subscribeMenuLink.href = "#newsletter-signup";
+  subscribeMenuLink.href = "./subscribe.html";
   subscribeMenuLink.textContent = "Subscribe 💌";
-  subscribeMenuLink.setAttribute("data-open-newsletter", "");
-  subscribeMenuLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    menuPanel.closest("details")?.removeAttribute("open");
-    openNewsletter();
-  });
   shopMenuLink.insertAdjacentElement("afterend", subscribeMenuLink);
 }
 
 if (newsletterBackdrop) {
   window.setTimeout(() => {
-    if (!sessionStorage.getItem("danairNewsletterDismissed")) openNewsletter();
+    if (window.location.hash === "#newsletter-signup" || !sessionStorage.getItem("danairNewsletterDismissed")) openNewsletter();
   }, 1200);
   newsletterClose?.addEventListener("click", () => {
     sessionStorage.setItem("danairNewsletterDismissed", "1");
