@@ -1868,3 +1868,14 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   height: auto;
   object-fit: contain;
 }
+
+/* User-approved cleanup: remove any duplicate dark Back Home control on app subpages.
+   Keep the single approved light-green Return Home control. */
+.subpage .bottom-nav > :not(.return-home-link),
+.subpage .back-home,
+.subpage .back-home-button,
+.subpage .back-home-link,
+.subpage [id*="back-home"],
+.subpage [class*="back-home"] {
+  display: none !important;
+}
