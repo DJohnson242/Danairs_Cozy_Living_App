@@ -1866,3 +1866,52 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .subpage [class*="back-home"] {
   display: none !important;
 }
+
+
+/* Newsletter pop-up: overlay form controls on the existing invitation PDF without editing its artwork. */
+.newsletter-backdrop[hidden] { display: none !important; }
+.newsletter-backdrop {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 12px; background: rgba(10, 35, 48, .68);
+}
+.newsletter-modal {
+  position: relative; width: min(94vw, 560px); max-height: calc(100dvh - 24px);
+  overflow: visible; border-radius: 14px; background: #fff8d9;
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+}
+.newsletter-artwork-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; }
+.newsletter-artwork { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.newsletter-close {
+  position: absolute; top: 7px; right: 7px; z-index: 5; width: 38px; height: 38px;
+  border: 2px solid #0b4f50; border-radius: 50%; background: #fff; color: #0b4f50;
+  font: 28px/1 Arial, sans-serif; cursor: pointer;
+}
+.newsletter-form { position: absolute; inset: 0; z-index: 3; margin: 0; pointer-events: none; }
+.newsletter-email {
+  position: absolute; left: 13%; top: 72%; width: 74%; height: 5.8%; min-height: 40px;
+  padding: 8px 12px; border: 1px solid #c8b98d; border-radius: 9px;
+  background: rgba(255,255,255,.97); color: #174a70; font: 15px Arial,sans-serif;
+  text-align: center; pointer-events: auto;
+}
+.newsletter-email::placeholder { color: #647b83; opacity: 1; }
+.newsletter-submit {
+  position: absolute; left: 31%; top: 86.1%; width: 38%; height: 7%; min-height: 42px;
+  border: 0; border-radius: 999px; background: #0b4f50; color: #fff;
+  font: 700 16px Georgia,serif; cursor: pointer; pointer-events: auto;
+}
+.newsletter-submit:disabled { opacity: .7; cursor: wait; }
+.newsletter-feedback {
+  position: absolute; left: 8%; right: 8%; bottom: 1%; margin: 0; min-height: 1.3em;
+  color: #174a70; font: 700 12px/1.3 Arial,sans-serif; text-align: center; pointer-events: none;
+}
+.newsletter-open { overflow: hidden; }
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important;
+}
+@media (max-width: 420px) {
+  .newsletter-email { min-height: 34px; font-size: 13px; }
+  .newsletter-submit { min-height: 36px; font-size: 14px; }
+  .newsletter-feedback { font-size: 10px; }
+}
