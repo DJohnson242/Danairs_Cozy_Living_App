@@ -1,10 +1,10 @@
-const CACHE_NAME = "danairs-cozy-living-shell-v45";
+const CACHE_NAME = "danairs-cozy-living-shell-v46";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./policies.html",
   "./e-gift-cards.html",
-  "./styles.css?v=44",
+  "./styles.css?v=46",
   "./app.js",
   "./supabase-client.js",
   "./manifest.webmanifest",
@@ -13,7 +13,11 @@ const APP_SHELL = [
   "./assets/store-scenes.jpg",
   "./assets/dc6a8cd2-5342-448c-96bf-612e6b07a5d1.png",
   "./assets/89d39efe-9cc5-4434-90cf-e8e6177f1043.png",
-  "./assets/cozy-living-home-hero-1.jpg"
+  "./assets/cozy-living-home-hero-1.jpg",
+  "./Your%20paragraph%20text_20261229_220548_0000.png",
+  "./Your%20paragraph%20text_20261229_220549_0001.png",
+  "./Your%20paragraph%20text_20261229_220549_0002.png",
+  "./Your%20paragraph%20text_20261229_220550_0003.png"
 ];
 
 self.addEventListener("install", (event) => {
