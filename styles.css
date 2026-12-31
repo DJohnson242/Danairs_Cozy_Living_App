@@ -1685,3 +1685,48 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+
+/* Approved storefront update: newsletter moved to the side menu; social links reserved at the storefront bottom. */
+.menu-newsletter-link {
+  display: block;
+  margin-top: .25rem;
+  padding: .75rem .8rem;
+  border-radius: .5rem;
+  color: var(--deep-blue);
+  background: var(--mist-yellow);
+  text-decoration: none;
+  font: 600 .9rem Arial, sans-serif;
+}
+.menu-newsletter-link:hover,
+.menu-newsletter-link:focus-visible { background: #F7E9A8; }
+.store-socials {
+  width: min(92%, 760px);
+  margin: 1.25rem auto calc(1.25rem + 82px);
+  padding: 1.15rem 1rem;
+  border-radius: 1rem;
+  background: #E3F4FC;
+  color: var(--deep-blue);
+  text-align: center;
+}
+.store-socials h2 { margin: 0 0 .4rem; font: 600 1.2rem Georgia, serif; }
+.store-socials p { margin: 0 0 .9rem; font: .9rem/1.5 Arial, sans-serif; }
+.store-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+}
+.store-social-link {
+  display: inline-flex;
+  min-width: 108px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem .8rem;
+  border: 1px solid rgba(23,74,112,.22);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--deep-blue);
+  font: 600 .85rem Arial, sans-serif;
+}
