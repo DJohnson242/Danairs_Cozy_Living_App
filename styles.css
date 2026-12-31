@@ -2036,3 +2036,62 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   color: var(--deep-blue);
   font: .82rem/1.45 Arial, sans-serif;
 }
+
+
+/* Dedicated Subscribe page form: full-page inline signup using the existing
+   newsletter handler and the same Supabase subscribers table. */
+.subscribe-page-form {
+  display: grid;
+  gap: .65rem;
+  width: min(100%, 420px);
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+.subscribe-page-label {
+  color: var(--deep-blue);
+  font: 700 .92rem Arial, sans-serif;
+}
+.subscribe-page-email {
+  display: block;
+  position: static;
+  width: 100%;
+  min-height: 54px;
+  height: auto;
+  padding: .85rem 1rem;
+  border: 1px solid #c8d9e2;
+  border-radius: .75rem;
+  background: #fff;
+  color: var(--deep-blue);
+  font: 1rem Arial, sans-serif;
+  text-align: left;
+}
+.subscribe-page-email:focus-visible {
+  outline: 2px solid #0B4F50;
+  outline-offset: 2px;
+}
+.subscribe-page-submit {
+  display: flex;
+  position: static;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin: .15rem 0 0;
+  padding: .8rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #0B4F50;
+  color: #fff;
+  font: 700 1rem Georgia, serif;
+  cursor: pointer;
+}
+.subscribe-page-submit:hover,
+.subscribe-page-submit:focus-visible { background: #083F40; }
+.subscribe-page-submit:disabled { opacity: .7; cursor: wait; }
+.subscribe-page-feedback {
+  min-height: 1.3em;
+  margin: .1rem 0 0;
+  color: var(--deep-blue);
+  font: .9rem/1.4 Arial, sans-serif;
+  text-align: center;
+}
