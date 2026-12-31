@@ -1740,3 +1740,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   color: var(--deep-blue);
   font: 600 .9rem Georgia, "Times New Roman", serif;
 }
+
+
+/* Approved storefront spacing adjustment: keep a small clear gap above the fixed blue bottom navigation. */
+.store-socials {
+  margin-bottom: .5rem;
+}
