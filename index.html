@@ -109,6 +109,14 @@
       <h2 class="visually-hidden" id="newsletter-title">Join our little coastal community</h2>
       <div class="newsletter-image-wrap">
         <img class="newsletter-image" src="./Join%20our%20little%20coastal%20community._20261229_142736_0000.jpg" alt="Danair's Cozy Living newsletter invitation">
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="newsletter-email-overlay" for="newsletter-email">
+            <span class="visually-hidden">Email address</span>
+            <input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Add Email" aria-label="Email address" required>
+          </label>
+          <button class="newsletter-add-email" type="submit">Subscribe</button>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </dialog>
