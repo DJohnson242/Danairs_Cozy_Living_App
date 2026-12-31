@@ -1836,3 +1836,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 .newsletter-modal .newsletter-add-email { top: 57.5%; }
 .newsletter-modal .newsletter-email-overlay { top: 64%; }
 .newsletter-modal .newsletter-image-wrap::after { display: none; }
+
+
+/* User-approved: remove the Back Home button from every subpage; leave all page content and the Home screen navigation unchanged. */
+.subpage .bottom-nav {
+  display: none !important;
+}
