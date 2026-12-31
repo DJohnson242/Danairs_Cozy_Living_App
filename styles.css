@@ -1458,9 +1458,9 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* User-approved adjustment: reduce the newsletter pop-up's displayed size by 40%; preserve its artwork, colours, wording, controls and placement. */
+/* User-approved adjustment: restore the newsletter pop-up to full size; preserve its artwork, colours, wording, controls and placement. */
 .newsletter-modal {
-  transform: scale(.6);
+  transform: scale(1);
   transform-origin: bottom center;
 }
 
