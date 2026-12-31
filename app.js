@@ -140,18 +140,26 @@ const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterClose = document.querySelector("#newsletter-close");
 const newsletterEmail = document.querySelector("#newsletter-email");
 const newsletterFeedback = document.querySelector("#newsletter-feedback");
+let newsletterDisplayTimer;
 
 function closeNewsletter() {
   if (!newsletterBackdrop) return;
+  window.clearTimeout(newsletterDisplayTimer);
+  newsletterDisplayTimer = undefined;
   newsletterBackdrop.hidden = true;
   document.body.classList.remove("newsletter-open");
 }
 
 function openNewsletter() {
   if (!newsletterBackdrop) return;
+  window.clearTimeout(newsletterDisplayTimer);
   newsletterBackdrop.hidden = false;
   document.body.classList.add("newsletter-open");
   window.setTimeout(() => newsletterEmail?.focus(), 100);
+  newsletterDisplayTimer = window.setTimeout(() => {
+    sessionStorage.setItem("danairNewsletterDismissed", "1");
+    closeNewsletter();
+  }, 30000);
 }
 
 // Add the dedicated Subscribe page to the existing top-right menu.
