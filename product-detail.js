@@ -88,21 +88,34 @@ function renderProduct(product) {
   const content = document.createElement("div");
   content.className = "digital-product-details";
 
-  appendList("What’s included", [
-    "12 monthly calendar pages for 2027",
-    "16 additional notes pages",
-    "28 pages in total"
-  ], content);
+  if (product.slug === "danairs-coastal-calendar-2027") {
+    appendList("What’s included", [
+      "12 monthly calendar pages for 2027",
+      "16 additional notes pages",
+      "28 pages in total"
+    ], content);
 
-  appendList("Product specifications", [
-    "Format: Digital PDF download",
-    "Year: 2027",
-    "Orientation: Portrait",
-    "Page size: 8.5 × 11 inches (US Letter)",
-    "Total length: 28 pages",
-    "Access: Digital product only",
-    "Shipping: No physical item will be shipped"
-  ], content);
+    appendList("Product specifications", [
+      "Format: Digital PDF download",
+      "Year: 2027",
+      "Orientation: Portrait",
+      "Page size: 8.5 × 11 inches (US Letter)",
+      "Total length: 28 pages",
+      "Access: Digital product only",
+      "Shipping: No physical item will be shipped"
+    ], content);
+  } else {
+    const aboutHeading = document.createElement("h2");
+    aboutHeading.textContent = "About this product";
+    const about = document.createElement("p");
+    about.textContent = product.description || "A digital creation from Danair’s Cozy Living.";
+    content.append(aboutHeading, about);
+    appendList("Product specifications", [
+      "Product type: Digital",
+      "Access: Digital product only",
+      "Shipping: No physical item will be shipped"
+    ], content);
+  }
 
   const price = document.createElement("p");
   price.className = "digital-product-price";
