@@ -162,16 +162,6 @@ function openNewsletter() {
   }, 30000);
 }
 
-// Add the dedicated Subscribe page to the existing top-right menu.
-const menuPanel = document.querySelector(".menu-panel");
-const shopMenuLink = menuPanel?.querySelector('a[href="#store"]');
-if (menuPanel && shopMenuLink && !menuPanel.querySelector('a[href="./subscribe.html"]')) {
-  const subscribeMenuLink = document.createElement("a");
-  subscribeMenuLink.href = "./subscribe.html";
-  subscribeMenuLink.textContent = "Subscribe 💌";
-  menuPanel.appendChild(subscribeMenuLink);
-}
-
 if (newsletterBackdrop) {
   window.setTimeout(() => {
     if (window.location.hash === "#newsletter-signup" || !sessionStorage.getItem("danairNewsletterDismissed")) openNewsletter();
