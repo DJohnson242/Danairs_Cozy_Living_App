@@ -33,54 +33,49 @@ function renderCalendar(product) {
     ? product.image_urls.filter((path) => typeof path === "string" && path.trim())
     : [];
 
+  const detailUrl = "./product-detail.html?slug=danairs-coastal-calendar-2027";
+
   if (imagePaths.length) {
-    const gallery = document.createElement("div");
-    gallery.className = "digital-product-gallery";
-    gallery.style.display = "grid";
-    gallery.style.gridTemplateColumns = "minmax(0, 1fr)";
-    gallery.style.gap = "0.75rem";
-    gallery.style.width = "100%";
+    const imageLink = document.createElement("a");
+    imageLink.href = detailUrl;
+    imageLink.className = "digital-product-image-link";
+    imageLink.setAttribute("aria-label", "View full details for " + product.name);
 
-    imagePaths.slice(0, 2).forEach((path, index) => {
-      const image = document.createElement("img");
-      image.className = "digital-product-image";
-      image.src = path;
-      image.alt = index === 0
-        ? product.name + " main preview"
-        : product.name + " preview showing all 12 months";
-      image.loading = "lazy";
-      image.style.aspectRatio = "auto";
-      image.style.maxHeight = "380px";
-      image.style.objectFit = "contain";
-      gallery.append(image);
-    });
-
-    card.append(gallery);
+    const image = document.createElement("img");
+    image.className = "digital-product-image";
+    image.src = imagePaths[0];
+    image.alt = product.name + " calendar preview. Open for full product details.";
+    image.loading = "lazy";
+    image.style.aspectRatio = "auto";
+    image.style.maxHeight = "380px";
+    image.style.objectFit = "contain";
+    imageLink.append(image);
+    card.append(imageLink);
   }
 
   const details = document.createElement("div");
   details.className = "digital-product-details";
 
   const title = document.createElement("h3");
-  title.textContent = product.name || "Coastal Calendar";
+  const titleLink = document.createElement("a");
+  titleLink.href = detailUrl;
+  titleLink.textContent = product.name || "Coastal Calendar";
+  title.append(titleLink);
 
   const description = document.createElement("p");
   description.className = "digital-product-description";
-  description.textContent = product.description || "A downloadable coastal calendar from Danair’s Cozy Living.";
+  description.textContent = "A coastal-inspired 2027 calendar to help you plan your year.";
 
   const price = document.createElement("p");
   price.className = "digital-product-price";
   price.textContent = formatPrice(product.price, product.currency);
 
-  const availability = document.createElement("p");
-  availability.className = "digital-product-availability";
-  availability.textContent = "Coming soon";
+  const viewLink = document.createElement("a");
+  viewLink.className = "cart-action";
+  viewLink.href = detailUrl;
+  viewLink.textContent = "View Product Details";
 
-  const note = document.createElement("p");
-  note.className = "digital-product-note";
-  note.textContent = "Secure checkout and customer downloads are the next step. This listing does not accept payment yet.";
-
-  details.append(title, description, price, availability, note);
+  details.append(title, description, price, viewLink);
   card.append(details);
   calendarContainer.replaceChildren(card);
 }
