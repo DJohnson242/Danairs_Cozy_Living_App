@@ -8,7 +8,7 @@ A first-party, full editor workspace within Danair's Cozy Living, with local dra
 - Editing: add/select/drag elements; edit text, size, colour, typeface and position; reorder/delete layers; add, duplicate, delete and switch pages.
 - Local persistence: versioned JSON in browser localStorage, independent of login.
 - Private cloud persistence: existing Supabase Auth session and owner-scoped RLS table. Cloud use begins only after migration is applied.
-- Export: current page as SVG/PNG; browser print workflow for multi-page PDF.
+- Export: current page as SVG/PNG; browser print workflow for the current page.
 - Product handoff remains a separate owner-approved future phase.
 
 ## Security
