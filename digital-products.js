@@ -1,119 +1,108 @@
 "use strict";
 
-const calendarContainer = document.querySelector("#calendar-product-list");
+const categoryContainer = document.querySelector("#digital-category-list");
 
-function showCalendarMessage(message) {
-  if (!calendarContainer) return;
+function showCategoryMessage(message) {
+  if (!categoryContainer) return;
   const paragraph = document.createElement("p");
   paragraph.className = "digital-product-message";
   paragraph.textContent = message;
-  calendarContainer.replaceChildren(paragraph);
+  categoryContainer.replaceChildren(paragraph);
 }
 
-function formatPrice(price, currency) {
-  const amount = Number(price);
-  if (!Number.isFinite(amount)) return "";
+function safeImageUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
   try {
-    return new Intl.NumberFormat(undefined, {
-      style: "currency",
-      currency: currency || "USD"
-    }).format(amount);
+    const url = new URL(value, window.location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
   } catch {
-    return amount.toFixed(2) + " " + (currency || "USD");
+    return "";
   }
 }
 
-function renderCalendar(product) {
-  if (!calendarContainer) return;
+function renderCategory(category) {
+  const products = Array.isArray(category.products) ? category.products : [];
+  const firstProduct = products.find((product) =>
+    product && product.status === "active" && product.product_type === "digital"
+  );
+  if (!firstProduct) return null;
 
-  const card = document.createElement("article");
-  card.className = "digital-product-card";
+  const link = document.createElement("a");
+  link.className = "digital-category-card";
+  link.href = "./digital-catalog.html?category=" + encodeURIComponent(category.slug);
+  link.setAttribute("aria-label", "Explore " + category.name);
 
-  const imagePaths = Array.isArray(product.image_urls)
-    ? product.image_urls.filter((path) => typeof path === "string" && path.trim())
-    : [];
+  const imageUrl = Array.isArray(firstProduct.image_urls)
+    ? safeImageUrl(firstProduct.image_urls[0])
+    : "";
 
-  const detailUrl = "./product-detail.html?slug=danairs-coastal-calendar-2027";
-
-  if (imagePaths.length) {
-    const imageLink = document.createElement("a");
-    imageLink.href = detailUrl;
-    imageLink.className = "digital-product-image-link";
-    imageLink.setAttribute("aria-label", "View full details for " + product.name);
-
+  if (imageUrl) {
     const image = document.createElement("img");
-    image.className = "digital-product-image";
-    image.src = imagePaths[0];
-    image.alt = product.name + " calendar preview. Open for full product details.";
+    image.className = "digital-category-image";
+    image.src = imageUrl;
+    image.alt = category.name + " collection preview";
     image.loading = "lazy";
-    image.style.aspectRatio = "auto";
-    image.style.maxHeight = "380px";
-    image.style.objectFit = "contain";
-    imageLink.append(image);
-    card.append(imageLink);
+    link.append(image);
   }
 
-  const details = document.createElement("div");
-  details.className = "digital-product-details";
+  const content = document.createElement("div");
+  content.className = "digital-category-copy";
 
-  const title = document.createElement("h3");
-  const titleLink = document.createElement("a");
-  titleLink.href = detailUrl;
-  titleLink.textContent = product.name || "Coastal Calendar";
-  title.append(titleLink);
+  const title = document.createElement("h2");
+  title.textContent = category.name;
 
   const description = document.createElement("p");
-  description.className = "digital-product-description";
-  description.textContent = "A coastal-inspired 2027 calendar to help you plan your year.";
+  description.textContent = category.description || "Explore thoughtful coastal digital designs.";
 
-  const price = document.createElement("p");
-  price.className = "digital-product-price";
-  price.textContent = formatPrice(product.price, product.currency);
+  const action = document.createElement("span");
+  action.className = "digital-category-action";
+  action.textContent = "Explore Collection →";
 
-  const viewLink = document.createElement("a");
-  viewLink.className = "cart-action";
-  viewLink.href = detailUrl;
-  viewLink.textContent = "View Product Details";
-
-  details.append(title, description, price, viewLink);
-  card.append(details);
-  calendarContainer.replaceChildren(card);
+  content.append(title, description, action);
+  link.append(content);
+  return link;
 }
 
-async function loadCalendar() {
-  if (!calendarContainer) return;
-
+async function loadCategories() {
+  if (!categoryContainer) return;
   const client = window.danairsSupabase;
   if (!client) {
-    showCalendarMessage("Our digital products are temporarily unavailable. Please check back shortly.");
+    showCategoryMessage("Our digital collections are temporarily unavailable. Please try again shortly.");
     return;
   }
 
   try {
     const { data, error } = await client
-      .from("products")
-      .select("id, name, description, price, currency, image_urls")
-      .eq("slug", "danairs-coastal-calendar-2027")
-      .eq("product_type", "digital")
-      .eq("status", "active")
-      .maybeSingle();
+      .from("categories")
+      .select("id, name, slug, description, sort_order, products!inner(id, name, slug, description, product_type, status, image_urls)")
+      .eq("is_active", true)
+      .eq("products.product_type", "digital")
+      .eq("products.status", "active")
+      .order("sort_order", { ascending: true });
 
     if (error) throw error;
 
-    if (!data) {
-      showCalendarMessage("Our coastal calendar will appear here once it is ready.");
+    const categories = (data || []).filter((category) =>
+      Array.isArray(category.products) && category.products.some((product) =>
+        product && product.product_type === "digital" && product.status === "active"
+      )
+    );
+
+    if (!categories.length) {
+      showCategoryMessage("Our coastal digital collections will appear here as products become available.");
       return;
     }
 
-    renderCalendar(data);
+    const cards = categories.map(renderCategory).filter(Boolean);
+    categoryContainer.replaceChildren(...cards);
   } catch (error) {
-    console.error("Could not load the coastal calendar:", error);
-    showCalendarMessage("We couldn’t load the calendar just now. Please refresh and try again.");
+    console.error("Could not load digital product categories:", error);
+    showCategoryMessage("We couldn’t load the digital collections just now. Please refresh and try again.");
   }
 }
 
 if (window.danairsSupabase) {
-  loadCalendar();
+  loadCategories();
 } else {
-  window.addEventListener("danairs:supabase-ready", loadCalendar, { once: true });
+  window.addEventListener("danairs:supabase-ready", loadCategories, { once: true });
 }
