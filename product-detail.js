@@ -67,23 +67,63 @@ function renderProduct(product) {
   if (subtitle) subtitle.textContent = product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
 
   const images = Array.isArray(product.image_urls)
-    ? product.image_urls.filter((url) => typeof url === "string" && url.trim()).slice(0, 2)
+    ? product.image_urls.filter((url) => typeof url === "string" && url.trim())
     : [];
 
   const gallery = document.createElement("div");
   gallery.className = "digital-product-gallery";
 
-  images.forEach((url, index) => {
+  if (images.length) {
+    let activeImageIndex = 0;
+    const viewer = document.createElement("div");
+    viewer.className = "digital-product-viewer";
+
     const image = document.createElement("img");
     image.className = "digital-product-image";
-    image.src = url;
-    image.alt = index === 0
-      ? product.name + " main preview"
-      : product.name + " additional preview";
-    image.loading = "lazy";
+    image.alt = product.name + " preview";
     image.decoding = "async";
-    gallery.append(image);
-  });
+
+    const updateImage = () => {
+      image.src = images[activeImageIndex];
+      image.alt = product.name + " preview " + (activeImageIndex + 1) + " of " + images.length;
+      counter.textContent = (activeImageIndex + 1) + " / " + images.length;
+      previousButton.disabled = images.length < 2;
+      nextButton.disabled = images.length < 2;
+    };
+
+    const previousButton = document.createElement("button");
+    previousButton.type = "button";
+    previousButton.className = "digital-image-arrow digital-image-previous";
+    previousButton.textContent = "‹";
+    previousButton.setAttribute("aria-label", "View previous product image");
+    previousButton.addEventListener("click", () => {
+      activeImageIndex = (activeImageIndex - 1 + images.length) % images.length;
+      updateImage();
+    });
+
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.className = "digital-image-arrow digital-image-next";
+    nextButton.textContent = "›";
+    nextButton.setAttribute("aria-label", "View next product image");
+    nextButton.addEventListener("click", () => {
+      activeImageIndex = (activeImageIndex + 1) % images.length;
+      updateImage();
+    });
+
+    const counter = document.createElement("span");
+    counter.className = "digital-image-counter";
+    counter.setAttribute("aria-live", "polite");
+
+    viewer.append(image, previousButton, nextButton, counter);
+    gallery.append(viewer);
+    updateImage();
+  } else {
+    const noPreview = document.createElement("p");
+    noPreview.className = "digital-product-no-preview";
+    noPreview.textContent = "Product previews will be added soon.";
+    gallery.append(noPreview);
+  }
 
   const content = document.createElement("div");
   content.className = "digital-product-details";
