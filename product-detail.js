@@ -219,12 +219,6 @@ function renderProduct(product) {
     about.textContent = "A 28-page coastal-inspired calendar PDF for 2027, featuring monthly layouts from January through December. Designed for digital viewing or printing in portrait 8.5 × 11-inch US Letter format.";
     content.append(aboutHeading, about);
 
-    appendList("What’s included", [
-      "12 monthly calendar pages: January–December 2027",
-      "28-page digital PDF with additional calendar pages",
-      "PDF for digital viewing and printing"
-    ], content);
-
     appendList("Product specifications", [
       "Format: Digital PDF",
       "Total length: 28 pages",
