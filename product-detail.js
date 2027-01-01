@@ -52,7 +52,7 @@ function addProductToCart(product) {
     feedback.textContent = product.name + " has been added to your cart.";
     const cartLink = document.createElement("a");
     cartLink.href = "./cart.html";
-    cartLink.textContent = " View Cart";
+    cartLink.textContent = " Checkout";
     feedback.append(cartLink);
   }
 }
@@ -258,15 +258,18 @@ function renderProduct(product) {
   addButton.addEventListener("click", () => addProductToCart(product));
 
   const cartLink = document.createElement("a");
-  cartLink.className = "cart-action digital-product-cart-link";
+  cartLink.className = "cart-action primary digital-product-cart-link";
   cartLink.href = "./cart.html";
-  cartLink.textContent = "View Cart / Continue";
+  cartLink.textContent = "Checkout";
 
   const checkoutNote = document.createElement("p");
   checkoutNote.className = "cart-note";
-  checkoutNote.textContent = "Add this product to your cart, then continue to your cart. Online payment and automatic digital delivery are not yet connected.";
+  checkoutNote.textContent = "Add this product to your cart, then select Checkout to review your cart. Online payment and automatic digital delivery are not yet connected.";
 
-  content.append(price, addButton, cartLink, checkoutNote);
+  const actions = document.createElement("div");
+  actions.className = "digital-product-actions";
+  actions.append(addButton, cartLink);
+  content.append(price, actions, checkoutNote);
   detailContainer.replaceChildren(gallery, content);
 }
 
