@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0788D0">
+  <meta name="description" content="Browse digital products from Danair’s Cozy Living.">
+  <title>Digital Collection | Danair’s Cozy Living</title>
+  <link rel="stylesheet" href="./styles.css?v=57">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+</head>
+<body class="digital-link-page subpage">
+  <main class="gift-page">
+    <div class="gift-page-inner">
+      <p class="gift-page-kicker"><a href="./digital-products.html">Digital Products</a></p>
+      <h1 id="catalog-title">Our Collection</h1>
+      <p id="catalog-description" class="gift-page-copy">Browse our available coastal digital products.</p>
+      <section aria-label="Products in this collection">
+        <div id="catalog-product-list" class="digital-catalog-grid" aria-live="polite">
+          <p class="digital-product-message">Loading products…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./supabase-client.js"></script>
+  <script type="module" src="./digital-catalog.js"></script>
+  <nav class="bottom-nav" aria-label="Page navigation">
+    <a class="return-home-link" href="./digital-products.html">Back to Digital Products</a>
+  </nav>
+</body>
+</html>
