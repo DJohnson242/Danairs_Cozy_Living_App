@@ -22,25 +22,24 @@ function safeImageUrl(value) {
 
 function renderCategory(category) {
   const products = Array.isArray(category.products) ? category.products : [];
-  const firstProduct = products.find((product) =>
+  const hasActiveDigitalProduct = products.some((product) =>
     product && product.status === "active" && product.product_type === "digital"
   );
-  if (!firstProduct) return null;
+  if (!hasActiveDigitalProduct) return null;
 
   const link = document.createElement("a");
   link.className = "digital-category-card";
   link.href = "./digital-catalog.html?category=" + encodeURIComponent(category.slug);
   link.setAttribute("aria-label", "Explore " + category.name);
 
-  const imageUrl = Array.isArray(firstProduct.image_urls)
-    ? safeImageUrl(firstProduct.image_urls[0])
-    : "";
-
+  // Category artwork is independent of product artwork. Never use the first
+  // product image as a category cover because it misrepresents the collection.
+  const imageUrl = safeImageUrl(category.category_image_url);
   if (imageUrl) {
     const image = document.createElement("img");
     image.className = "digital-category-image";
     image.src = imageUrl;
-    image.alt = category.name + " collection preview";
+    image.alt = category.name + " collection";
     image.loading = "lazy";
     link.append(image);
   }
@@ -74,7 +73,7 @@ async function loadCategories() {
   try {
     const { data, error } = await client
       .from("categories")
-      .select("id, name, slug, description, sort_order, products!inner(id, name, slug, description, product_type, status, image_urls)")
+      .select("id, name, slug, description, category_image_url, sort_order, products!inner(id, name, slug, description, product_type, status)")
       .eq("is_active", true)
       .eq("products.product_type", "digital")
       .eq("products.status", "active")
