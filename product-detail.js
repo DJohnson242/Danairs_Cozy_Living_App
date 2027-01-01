@@ -216,7 +216,7 @@ function renderProduct(product) {
     const aboutHeading = document.createElement("h2");
     aboutHeading.textContent = "About this calendar";
     const about = document.createElement("p");
-    about.textContent = "Bring a little coastal calm to your year with a beautifully designed calendar for January through December 2027. Its easy-to-read monthly layouts offer a simple way to keep track of the year. Download the PDF versions for digital viewing or printing. This is a calendar only; it does not include planner pages, notes, to-do lists or reminders.";
+    about.textContent = "A 12-month coastal-inspired calendar covering January through December 2027, designed with clear monthly layouts. Available as a digital PDF for viewing or printing in portrait 8.5 × 11-inch format.";
     content.append(aboutHeading, about);
 
     appendList("What’s included", [
