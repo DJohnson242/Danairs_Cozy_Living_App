@@ -20,8 +20,11 @@
       <section class="gift-page-panel" aria-label="Planners, Journals and Notes">
         <h2>Planners, Journals &amp; Notes</h2>
       </section>
-      <section class="gift-page-panel" aria-label="Calendars and Artwork">
-        <h2>Calendars &amp; Artwork</h2>
+      <section class="gift-page-panel" aria-labelledby="calendar-artwork-heading">
+        <h2 id="calendar-artwork-heading">Calendars &amp; Artwork</h2>
+        <div id="calendar-product-list" class="digital-product-list" aria-live="polite">
+          <p>Loading our coastal calendar…</p>
+        </div>
       </section>
       <section class="gift-page-panel" aria-label="Wedding and Birthday Invitations">
         <h2>Wedding &amp; Birthday Invitations</h2>
@@ -34,6 +37,8 @@
   </main>
 
 
+  <script type="module" src="./supabase-client.js"></script>
+  <script type="module" src="./digital-products.js"></script>
   <nav class="bottom-nav" aria-label="Page navigation">
     <a class="return-home-link" href="./index.html">Return Home</a>
   </nav>
