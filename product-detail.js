@@ -199,7 +199,10 @@ function renderProduct(product) {
   const subtitle = document.querySelector("#product-subtitle");
   if (title) title.textContent = product.name || "Digital Product";
   document.title = (product.name || "Digital Product") + " | Danair’s Cozy Living";
-  if (subtitle) subtitle.textContent = product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
+  const isCoastalCalendar = product.slug === "danairs-coastal-calendar-2027";
+  if (subtitle) subtitle.textContent = isCoastalCalendar
+    ? "A little coastal calm for every month of 2027."
+    : product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
 
   const images = Array.isArray(product.image_urls)
     ? product.image_urls.map(safeImageUrl).filter(Boolean)
@@ -209,20 +212,24 @@ function renderProduct(product) {
   const content = document.createElement("div");
   content.className = "digital-product-details";
 
-  if (product.slug === "danairs-coastal-calendar-2027") {
+  if (isCoastalCalendar) {
+    const aboutHeading = document.createElement("h2");
+    aboutHeading.textContent = "About this calendar";
+    const about = document.createElement("p");
+    about.textContent = "Bring a little coastal calm to your year with a beautifully designed calendar for January through December 2027. Its easy-to-read monthly layouts offer a simple way to keep track of the year. Download the PDF versions for digital viewing or printing. This is a calendar only; it does not include planner pages, notes, to-do lists or reminders.";
+    content.append(aboutHeading, about);
+
     appendList("What’s included", [
-      "12 monthly calendar pages for 2027",
-      "16 additional notes pages",
-      "28 pages in total"
+      "12 monthly calendar pages: January–December 2027",
+      "PDF downloads for digital viewing and printing"
     ], content);
 
     appendList("Product specifications", [
-      "Format: Digital PDF download",
+      "Format: Digital PDF",
       "Year: 2027",
       "Orientation: Portrait",
       "Page size: 8.5 × 11 inches (US Letter)",
-      "Total length: 28 pages",
-      "Access: Digital product only",
+      "Product: Calendar only",
       "Shipping: No physical item will be shipped"
     ], content);
   } else {
