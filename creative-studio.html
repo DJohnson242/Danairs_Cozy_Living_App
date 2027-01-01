@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B4F50">
+<meta name="description" content="Create original digital products in the Danair's Cozy Living Creative Studio.">
+<title>Creative Studio | Danair's Cozy Living</title><link rel="stylesheet" href="./creative-studio.css"><link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="studio-header"><a class="back-link" href="./index.html">← Store</a><a class="studio-brand" href="./creative-studio.html"><span class="brand-script">Danair's</span><strong>Creative Studio</strong></a><span class="studio-status" id="save-status" role="status">Local workspace</span></header>
+<main class="studio-shell">
+<section class="studio-intro"><p class="eyebrow">OUR IN-HOUSE DESIGN WORKSPACE</p><h1>Make something of our own.</h1><p>Build original coastal covers and printable pages using our own layouts, words, colours and artwork. Your working draft stays in this browser until you export it.</p></section>
+<div class="studio-grid">
+<section class="editor-panel" aria-labelledby="editor-heading"><div class="panel-heading"><div><p class="eyebrow">THE EDITOR</p><h2 id="editor-heading">Your design</h2></div><button class="text-button" id="reset-design" type="button">Start fresh</button></div>
+<label for="design-type">Starting layout</label><select id="design-type"><option value="planner">Coastal planner cover</option><option value="calendar">Calendar cover</option><option value="invitation">Invitation</option><option value="print">Printable art</option></select>
+<label for="design-title">Main heading</label><input id="design-title" maxlength="70" value="A Little More Coastal" autocomplete="off">
+<label for="design-subtitle">Subtitle</label><input id="design-subtitle" maxlength="100" value="A calm space to plan, dream and begin again" autocomplete="off">
+<label for="design-note">Small message</label><textarea id="design-note" rows="3" maxlength="220">Inspired by the colours, rhythm and simple beauty of coastal living.</textarea>
+<div class="two-fields"><div><label for="paper-size">Page size</label><select id="paper-size"><option value="a4">A4 portrait</option><option value="letter">US Letter portrait</option><option value="square">Square</option></select></div><div><label for="accent-colour">Accent colour</label><select id="accent-colour"><option value="#0B4F50">Deep teal</option><option value="#174A70">Ocean blue</option><option value="#A9C9D5">Sea glass</option><option value="#C6A77A">Warm sand</option></select></div></div>
+<label for="artwork-upload">Add your own artwork (optional)</label><input id="artwork-upload" type="file" accept="image/png,image/jpeg,image/webp"><p class="field-hint">Use artwork you created or have permission to use. Images are placed in this design only; they are not uploaded to a server.</p>
+<div class="editor-actions"><button class="primary-button" id="save-draft" type="button">Save draft on this device</button><button class="secondary-button" id="download-svg" type="button">Export SVG artwork</button><button class="secondary-button" id="print-design" type="button">Print / Save as PDF</button></div>
+<p class="field-hint">This first workspace is a local prototype. Drafts stay in this browser and are not yet synced across devices or accounts.</p></section>
+<section class="preview-panel" aria-labelledby="preview-heading"><div class="panel-heading preview-heading"><div><p class="eyebrow">LIVE PREVIEW</p><h2 id="preview-heading">Your page</h2></div><span class="preview-tag">Original layout</span></div>
+<div class="paper-stage"><div id="artboard" class="artboard" data-layout="planner" aria-label="Live design preview">
+<svg id="design-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" role="img" aria-label="Your original coastal design preview">
+<rect width="794" height="1123" fill="#F8F6EF"/><rect x="35" y="35" width="724" height="1053" rx="5" fill="none" stroke="#0B4F50" stroke-width="2"/>
+<path d="M397 190 C340 235 340 295 397 340 C454 295 454 235 397 190Z" fill="#D9E8E5"/><path d="M397 208 C373 255 373 285 397 323 C421 285 421 255 397 208Z" fill="#0B4F50" opacity=".78"/>
+<text id="preview-brand" x="397" y="430" text-anchor="middle" class="svg-brand">Danair's Cozy Living</text><text id="preview-title" x="397" y="540" text-anchor="middle" class="svg-title">A Little More Coastal</text>
+<text id="preview-subtitle" x="397" y="600" text-anchor="middle" class="svg-subtitle">A calm space to plan, dream and begin again</text><line x1="275" y1="660" x2="519" y2="660" stroke="#0B4F50" stroke-width="2"/>
+<text id="preview-note" x="397" y="715" text-anchor="middle" class="svg-note">Inspired by the colours, rhythm and simple beauty of coastal living.</text><text x="397" y="1015" text-anchor="middle" class="svg-footer">COASTAL LIVING, BROUGHT HOME</text></svg></div></div>
+<p class="preview-caption">Preview proportions are scaled to fit your screen. Export at the selected page size.</p></section>
+</div></main>
+<footer class="studio-footer"><span>Danair's Cozy Living</span><span>Our ideas. Our designs. Our foundation.</span></footer>
+<script src="./creative-studio.js" defer></script></body></html>
