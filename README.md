@@ -4,7 +4,7 @@ A mobile-first coastal shopping experience for **Danair's Cozy Living**, planned
 
 ## Project direction
 
-The website and app are intended to share one central store system. Shopify may be used temporarily or as an optional service, but it is not the required long-term foundation.
+The website and installable app are designed to operate independently, sharing one central store system. The project has no external storefront-platform dependency.
 
 The visual direction is calm, simple, relaxed, and coastal. The approved Home and Store reference images are the source of truth for layout and proportions. Use the exact brand name **Danair's Cozy Living** and do not add “242” to customer-facing brand names or copy.
 
@@ -60,7 +60,6 @@ See:
 - [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Security Baseline](docs/SECURITY_BASELINE.md)
 - [Project Status and Finish Checklist](docs/PROJECT_STATUS_AND_FINISH_CHECKLIST.md)
-- [Optional Shopify Reference](docs/SHOPIFY_INTEGRATION_PLAN.md)
 
 ## Publish with GitHub Pages
 
