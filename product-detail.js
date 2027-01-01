@@ -24,6 +24,16 @@ function money(amount, currency) {
   }
 }
 
+function safeImageUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try {
+    const url = new URL(value, window.location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function addProductToCart(product) {
   let cart = [];
   try {
@@ -59,6 +69,131 @@ function appendList(headingText, items, parent) {
   parent.append(heading, list);
 }
 
+function renderGallery(product, rawImages) {
+  const gallery = document.createElement("div");
+  gallery.className = "digital-product-gallery";
+
+  if (!rawImages.length) {
+    const noPreview = document.createElement("p");
+    noPreview.className = "digital-product-no-preview";
+    noPreview.textContent = "Product previews will be added soon.";
+    gallery.append(noPreview);
+    return gallery;
+  }
+
+  const images = rawImages;
+  let activeImageIndex = 0;
+
+  const viewer = document.createElement("div");
+  viewer.className = "digital-product-viewer";
+
+  const mainImageButton = document.createElement("button");
+  mainImageButton.type = "button";
+  mainImageButton.className = "digital-product-main-image-button";
+  mainImageButton.setAttribute("aria-label", "Open larger product image");
+
+  const image = document.createElement("img");
+  image.className = "digital-product-image";
+  image.alt = product.name + " preview";
+  image.decoding = "async";
+  mainImageButton.append(image);
+
+  const previousButton = document.createElement("button");
+  previousButton.type = "button";
+  previousButton.className = "digital-image-arrow digital-image-previous";
+  previousButton.textContent = "‹";
+  previousButton.setAttribute("aria-label", "View previous product image");
+
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.className = "digital-image-arrow digital-image-next";
+  nextButton.textContent = "›";
+  nextButton.setAttribute("aria-label", "View next product image");
+
+  const counter = document.createElement("span");
+  counter.className = "digital-image-counter";
+  counter.setAttribute("aria-live", "polite");
+
+  viewer.append(mainImageButton, previousButton, nextButton, counter);
+  gallery.append(viewer);
+
+  const thumbnails = document.createElement("div");
+  thumbnails.className = "digital-product-thumbnails";
+  thumbnails.setAttribute("aria-label", "More product pictures");
+
+  const thumbnailButtons = images.map((url, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "digital-product-thumbnail";
+    button.setAttribute("aria-label", "View product picture " + (index + 1));
+    button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+
+    const thumb = document.createElement("img");
+    thumb.src = url;
+    thumb.alt = product.name + " picture " + (index + 1);
+    thumb.loading = "lazy";
+    button.append(thumb);
+    button.addEventListener("click", () => {
+      activeImageIndex = index;
+      updateImage();
+    });
+    thumbnails.append(button);
+    return button;
+  });
+
+  if (images.length > 1) gallery.append(thumbnails);
+
+  const lightbox = document.createElement("dialog");
+  lightbox.className = "digital-image-lightbox";
+  lightbox.setAttribute("aria-label", "Enlarged product picture");
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "digital-lightbox-close";
+  closeButton.textContent = "×";
+  closeButton.setAttribute("aria-label", "Close enlarged picture");
+
+  const largeImage = document.createElement("img");
+  largeImage.alt = product.name + " enlarged preview";
+  lightbox.append(closeButton, largeImage);
+  document.body.append(lightbox);
+
+  function updateImage() {
+    image.src = images[activeImageIndex];
+    image.alt = product.name + " preview " + (activeImageIndex + 1) + " of " + images.length;
+    counter.textContent = (activeImageIndex + 1) + " / " + images.length;
+    previousButton.disabled = images.length < 2;
+    nextButton.disabled = images.length < 2;
+    thumbnailButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", index === activeImageIndex ? "true" : "false");
+    });
+  }
+
+  function openLightbox() {
+    largeImage.src = images[activeImageIndex];
+    largeImage.alt = product.name + " enlarged preview " + (activeImageIndex + 1);
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    else window.open(images[activeImageIndex], "_blank", "noopener");
+  }
+
+  previousButton.addEventListener("click", () => {
+    activeImageIndex = (activeImageIndex - 1 + images.length) % images.length;
+    updateImage();
+  });
+  nextButton.addEventListener("click", () => {
+    activeImageIndex = (activeImageIndex + 1) % images.length;
+    updateImage();
+  });
+  mainImageButton.addEventListener("click", openLightbox);
+  closeButton.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  updateImage();
+  return gallery;
+}
+
 function renderProduct(product) {
   const title = document.querySelector("#product-title");
   const subtitle = document.querySelector("#product-subtitle");
@@ -67,64 +202,10 @@ function renderProduct(product) {
   if (subtitle) subtitle.textContent = product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
 
   const images = Array.isArray(product.image_urls)
-    ? product.image_urls.filter((url) => typeof url === "string" && url.trim())
+    ? product.image_urls.map(safeImageUrl).filter(Boolean)
     : [];
 
-  const gallery = document.createElement("div");
-  gallery.className = "digital-product-gallery";
-
-  if (images.length) {
-    let activeImageIndex = 0;
-    const viewer = document.createElement("div");
-    viewer.className = "digital-product-viewer";
-
-    const image = document.createElement("img");
-    image.className = "digital-product-image";
-    image.alt = product.name + " preview";
-    image.decoding = "async";
-
-    const updateImage = () => {
-      image.src = images[activeImageIndex];
-      image.alt = product.name + " preview " + (activeImageIndex + 1) + " of " + images.length;
-      counter.textContent = (activeImageIndex + 1) + " / " + images.length;
-      previousButton.disabled = images.length < 2;
-      nextButton.disabled = images.length < 2;
-    };
-
-    const previousButton = document.createElement("button");
-    previousButton.type = "button";
-    previousButton.className = "digital-image-arrow digital-image-previous";
-    previousButton.textContent = "‹";
-    previousButton.setAttribute("aria-label", "View previous product image");
-    previousButton.addEventListener("click", () => {
-      activeImageIndex = (activeImageIndex - 1 + images.length) % images.length;
-      updateImage();
-    });
-
-    const nextButton = document.createElement("button");
-    nextButton.type = "button";
-    nextButton.className = "digital-image-arrow digital-image-next";
-    nextButton.textContent = "›";
-    nextButton.setAttribute("aria-label", "View next product image");
-    nextButton.addEventListener("click", () => {
-      activeImageIndex = (activeImageIndex + 1) % images.length;
-      updateImage();
-    });
-
-    const counter = document.createElement("span");
-    counter.className = "digital-image-counter";
-    counter.setAttribute("aria-live", "polite");
-
-    viewer.append(image, previousButton, nextButton, counter);
-    gallery.append(viewer);
-    updateImage();
-  } else {
-    const noPreview = document.createElement("p");
-    noPreview.className = "digital-product-no-preview";
-    noPreview.textContent = "Product previews will be added soon.";
-    gallery.append(noPreview);
-  }
-
+  const gallery = renderGallery(product, images);
   const content = document.createElement("div");
   content.className = "digital-product-details";
 
@@ -187,7 +268,7 @@ async function loadProduct() {
     const slug = new URLSearchParams(window.location.search).get("slug") || "danairs-coastal-calendar-2027";
     const { data, error } = await client
       .from("products")
-      .select("id, name, description, price, currency, image_urls, file_path, product_type, status")
+      .select("id, name, slug, description, price, currency, image_urls, file_path, product_type, status")
       .eq("slug", slug)
       .eq("product_type", "digital")
       .eq("status", "active")
