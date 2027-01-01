@@ -169,7 +169,7 @@ if (menuPanel && shopMenuLink && !menuPanel.querySelector('a[href="./subscribe.h
   const subscribeMenuLink = document.createElement("a");
   subscribeMenuLink.href = "./subscribe.html";
   subscribeMenuLink.textContent = "Subscribe 💌";
-  shopMenuLink.insertAdjacentElement("afterend", subscribeMenuLink);
+  menuPanel.appendChild(subscribeMenuLink);
 }
 
 if (newsletterBackdrop) {
