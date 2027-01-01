@@ -2453,3 +2453,29 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+
+/* Product detail actions — consistent coastal store buttons. */
+.digital-product-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: .75rem 0 1rem;
+}
+.digital-product-actions .cart-action {
+  min-width: min(100%, 10rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+.digital-product-actions .digital-product-cart-link {
+  border: 1px solid var(--border);
+}
+@media (max-width: 420px) {
+  .digital-product-actions { flex-direction: column; align-items: stretch; }
+  .digital-product-actions .cart-action { width: 100%; }
+}
