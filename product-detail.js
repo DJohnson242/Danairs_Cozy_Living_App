@@ -12,17 +12,19 @@ function showDetailMessage(message) {
 }
 
 function money(amount, currency) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return "Price unavailable";
   try {
     return new Intl.NumberFormat(undefined, {
       style: "currency",
       currency: currency || "USD"
-    }).format(Number(amount));
+    }).format(value);
   } catch {
-    return Number(amount).toFixed(2) + " " + (currency || "USD");
+    return value.toFixed(2) + " " + (currency || "USD");
   }
 }
 
-function addCalendarToCart(product) {
+function addProductToCart(product) {
   let cart = [];
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -45,9 +47,23 @@ function addCalendarToCart(product) {
   }
 }
 
+function appendList(headingText, items, parent) {
+  const heading = document.createElement("h2");
+  heading.textContent = headingText;
+  const list = document.createElement("ul");
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.append(li);
+  });
+  parent.append(heading, list);
+}
+
 function renderProduct(product) {
   const title = document.querySelector("#product-title");
-  if (title) title.textContent = product.name;
+  const subtitle = document.querySelector("#product-subtitle");
+  if (title) title.textContent = product.name || "Digital Product";
+  if (subtitle) subtitle.textContent = product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
 
   const images = Array.isArray(product.image_urls)
     ? product.image_urls.filter((url) => typeof url === "string" && url.trim()).slice(0, 2)
@@ -55,61 +71,37 @@ function renderProduct(product) {
 
   const gallery = document.createElement("div");
   gallery.className = "digital-product-gallery";
-  gallery.style.display = "grid";
-  gallery.style.gridTemplateColumns = "minmax(0, 1fr)";
-  gallery.style.gap = "0.9rem";
-  gallery.style.width = "100%";
 
   images.forEach((url, index) => {
     const image = document.createElement("img");
     image.className = "digital-product-image";
     image.src = url;
     image.alt = index === 0
-      ? product.name + " main calendar preview"
-      : product.name + " preview showing all twelve months";
+      ? product.name + " main preview"
+      : product.name + " additional preview";
     image.loading = "lazy";
-    image.style.aspectRatio = "auto";
-    image.style.maxHeight = "480px";
-    image.style.objectFit = "contain";
+    image.decoding = "async";
     gallery.append(image);
   });
 
   const content = document.createElement("div");
   content.className = "digital-product-details";
 
-  const aboutHeading = document.createElement("h2");
-  aboutHeading.textContent = "About this calendar";
-  const about = document.createElement("p");
-  about.textContent = "Bring a relaxed coastal touch to your year while keeping important dates, plans and everyday moments organised. This downloadable calendar is designed for convenient digital use or printing at home.";
-
-  const includedHeading = document.createElement("h2");
-  includedHeading.textContent = "What’s included";
-  const included = document.createElement("ul");
-  [
+  appendList("What’s included", [
     "12 monthly calendar pages for 2027",
     "16 additional notes pages",
     "28 pages in total"
-  ].forEach((item) => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    included.append(li);
-  });
+  ], content);
 
-  const specificationsHeading = document.createElement("h2");
-  specificationsHeading.textContent = "Product specifications";
-  const specifications = document.createElement("ul");
-  [
+  appendList("Product specifications", [
     "Format: Digital PDF download",
     "Year: 2027",
     "Orientation: Portrait",
     "Page size: 8.5 × 11 inches (US Letter)",
     "Total length: 28 pages",
-    "Delivery: Digital access; no physical product will be shipped"
-  ].forEach((item) => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    specifications.append(li);
-  });
+    "Access: Digital product only",
+    "Shipping: No physical item will be shipped"
+  ], content);
 
   const price = document.createElement("p");
   price.className = "digital-product-price";
@@ -119,19 +111,13 @@ function renderProduct(product) {
   addButton.type = "button";
   addButton.className = "cart-action";
   addButton.textContent = "Add to Cart";
-  addButton.addEventListener("click", () => addCalendarToCart(product));
+  addButton.addEventListener("click", () => addProductToCart(product));
 
   const checkoutNote = document.createElement("p");
   checkoutNote.className = "cart-note";
-  checkoutNote.textContent = "Checkout and secure PDF delivery are being connected. You can add this item to your cart now; payment is not yet enabled.";
+  checkoutNote.textContent = "You can add this product to your app cart. Online payment and automatic PDF delivery are not connected yet.";
 
-  content.append(
-    aboutHeading, about,
-    includedHeading, included,
-    specificationsHeading, specifications,
-    price, addButton, checkoutNote
-  );
-
+  content.append(price, addButton, checkoutNote);
   detailContainer.replaceChildren(gallery, content);
 }
 
@@ -147,7 +133,7 @@ async function loadProduct() {
     const slug = new URLSearchParams(window.location.search).get("slug") || "danairs-coastal-calendar-2027";
     const { data, error } = await client
       .from("products")
-      .select("id, name, description, price, currency, image_urls, file_path")
+      .select("id, name, description, price, currency, image_urls, file_path, product_type, status")
       .eq("slug", slug)
       .eq("product_type", "digital")
       .eq("status", "active")
