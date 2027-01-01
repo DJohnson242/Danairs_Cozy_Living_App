@@ -2095,3 +2095,60 @@ a, summary { -webkit-tap-highlight-color: transparent; }
   font: .9rem/1.4 Arial, sans-serif;
   text-align: center;
 }
+
+
+/* Digital product listing: uses the existing coastal palette and panel styling. */
+.digital-product-list { margin-top: 1rem; }
+.digital-product-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1.25rem;
+  text-align: left;
+}
+.digital-product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: .85rem;
+  background: #fff;
+}
+.digital-product-details h3 {
+  margin: 0 0 .55rem;
+  color: var(--deep-blue);
+  font: 700 1.2rem/1.3 Georgia, serif;
+}
+.digital-product-description {
+  margin: 0 0 .85rem !important;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.digital-product-price {
+  margin: 0 0 .75rem !important;
+  color: var(--deep-blue);
+  font: 700 1.15rem Georgia, serif;
+}
+.digital-product-availability {
+  display: inline-block;
+  margin: 0 0 .5rem !important;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  background: var(--mist-blue);
+  color: var(--deep-blue);
+  font: 700 .78rem Arial, sans-serif;
+}
+.digital-product-note {
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.digital-product-message {
+  color: var(--ink);
+  line-height: 1.5;
+}
+@media (max-width: 560px) {
+  .digital-product-card { grid-template-columns: 1fr; gap: 1rem; }
+  .digital-product-image { max-width: 300px; margin: 0 auto; }
+  .digital-product-details { text-align: center; }
+}
