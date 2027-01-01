@@ -32,18 +32,7 @@ function renderCategory(category) {
   link.href = "./digital-catalog.html?category=" + encodeURIComponent(category.slug);
   link.setAttribute("aria-label", "Explore " + category.name);
 
-  // Category artwork is independent of product artwork. Never use the first
-  // product image as a category cover because it misrepresents the collection.
-  const imageUrl = safeImageUrl(category.category_image_url);
-  if (imageUrl) {
-    const image = document.createElement("img");
-    image.className = "digital-category-image";
-    image.src = imageUrl;
-    image.alt = category.name + " collection";
-    image.loading = "lazy";
-    link.append(image);
-  }
-
+  // Category titles are the navigation. Product artwork belongs inside each catalogue.
   const content = document.createElement("div");
   content.className = "digital-category-copy";
 
@@ -51,11 +40,11 @@ function renderCategory(category) {
   title.textContent = category.name;
 
   const description = document.createElement("p");
-  description.textContent = category.description || "Explore thoughtful coastal digital designs.";
+  description.textContent = category.description || "Browse products in this collection.";
 
   const action = document.createElement("span");
   action.className = "digital-category-action";
-  action.textContent = "Explore Collection →";
+  action.textContent = "Browse catalogue →";
 
   content.append(title, description, action);
   link.append(content);
