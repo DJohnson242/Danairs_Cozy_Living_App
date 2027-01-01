@@ -29,17 +29,33 @@ function renderCalendar(product) {
   const card = document.createElement("article");
   card.className = "digital-product-card";
 
-  const imagePath = Array.isArray(product.image_urls)
-    ? product.image_urls.find((path) => typeof path === "string" && path.trim())
-    : null;
+  const imagePaths = Array.isArray(product.image_urls)
+    ? product.image_urls.filter((path) => typeof path === "string" && path.trim())
+    : [];
 
-  if (imagePath) {
-    const image = document.createElement("img");
-    image.className = "digital-product-image";
-    image.src = imagePath;
-    image.alt = product.name + " preview";
-    image.loading = "lazy";
-    card.append(image);
+  if (imagePaths.length) {
+    const gallery = document.createElement("div");
+    gallery.className = "digital-product-gallery";
+    gallery.style.display = "grid";
+    gallery.style.gridTemplateColumns = "minmax(0, 1fr)";
+    gallery.style.gap = "0.75rem";
+    gallery.style.width = "100%";
+
+    imagePaths.slice(0, 2).forEach((path, index) => {
+      const image = document.createElement("img");
+      image.className = "digital-product-image";
+      image.src = path;
+      image.alt = index === 0
+        ? product.name + " main preview"
+        : product.name + " preview showing all 12 months";
+      image.loading = "lazy";
+      image.style.aspectRatio = "auto";
+      image.style.maxHeight = "380px";
+      image.style.objectFit = "contain";
+      gallery.append(image);
+    });
+
+    card.append(gallery);
   }
 
   const details = document.createElement("div");
