@@ -24,8 +24,7 @@ Last reviewed: 2026-12-28
 - [x] README aligned with independent-store direction.
 - [x] Product requirements documented.
 - [x] Security baseline documented.
-- [x] Independent store architecture documented.
-- [x] Shopify documented as optional/temporary only.
+- [x] Independent store architecture documented; no external storefront-platform integration is part of the project.
 - [x] Planned customer accounts, newsletter signup, and e-gift cards recorded.
 - [x] Backend and payment work clearly marked as not implemented.
 
