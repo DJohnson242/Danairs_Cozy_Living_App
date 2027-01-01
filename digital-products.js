@@ -10,19 +10,23 @@ function showCategoryMessage(message) {
   categoryContainer.replaceChildren(paragraph);
 }
 
-function renderCategory(category) {
+function isDigitalCategory(category) {
   const products = Array.isArray(category.products) ? category.products : [];
-  const hasActiveDigitalProduct = products.some((product) =>
+  const hasDigitalProducts = products.some((product) =>
     product && product.status === "active" && product.product_type === "digital"
   );
-  if (!hasActiveDigitalProduct) return null;
+  const name = String(category.name || "").toLowerCase();
+  // Keep the agreed category headings visible even before their first item is added.
+  const isApprovedHeading = name.includes("calendar") || name.includes("artwork");
+  return hasDigitalProducts || isApprovedHeading;
+}
 
+function renderCategory(category) {
   const link = document.createElement("a");
   link.className = "digital-category-card";
   link.href = "./digital-catalog.html?category=" + encodeURIComponent(category.slug);
   link.setAttribute("aria-label", "Explore " + category.name);
 
-  // Category titles are the navigation. Product artwork belongs inside each catalogue.
   const content = document.createElement("div");
   content.className = "digital-category-copy";
 
@@ -50,29 +54,23 @@ async function loadCategories() {
   }
 
   try {
+    // Use a LEFT relationship (no !inner and no joined-table filters) so the
+    // category headings remain visible when a collection currently has no products.
     const { data, error } = await client
       .from("categories")
-      .select("id, name, slug, description, sort_order, products!inner(id, name, slug, description, product_type, status)")
+      .select("id, name, slug, description, sort_order, products(id, name, slug, description, product_type, status)")
       .eq("is_active", true)
-      .eq("products.product_type", "digital")
-      .eq("products.status", "active")
       .order("sort_order", { ascending: true });
 
     if (error) throw error;
 
-    const categories = (data || []).filter((category) =>
-      Array.isArray(category.products) && category.products.some((product) =>
-        product && product.product_type === "digital" && product.status === "active"
-      )
-    );
-
+    const categories = (data || []).filter(isDigitalCategory);
     if (!categories.length) {
       showCategoryMessage("Our coastal digital collections will appear here as products become available.");
       return;
     }
 
-    const cards = categories.map(renderCategory).filter(Boolean);
-    categoryContainer.replaceChildren(...cards);
+    categoryContainer.replaceChildren(...categories.map(renderCategory));
   } catch (error) {
     console.error("Could not load digital product categories:", error);
     showCategoryMessage("We couldn’t load the digital collections just now. Please refresh and try again.");
