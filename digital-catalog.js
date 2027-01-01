@@ -75,11 +75,9 @@ async function loadCatalog() {
   try {
     const { data, error } = await client
       .from("categories")
-      .select("id, name, slug, description, products!inner(id, name, slug, description, price, currency, image_urls, product_type, status)")
+      .select("id, name, slug, description, products(id, name, slug, description, price, currency, image_urls, product_type, status)")
       .eq("slug", categorySlug)
       .eq("is_active", true)
-      .eq("products.product_type", "digital")
-      .eq("products.status", "active")
       .maybeSingle();
 
     if (error) throw error;
