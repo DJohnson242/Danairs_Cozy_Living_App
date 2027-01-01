@@ -2409,3 +2409,27 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 420px) {
   .digital-product-thumbnail { flex-basis: 68px; width: 68px; height: 80px; }
 }
+
+
+/* Digital category artwork: each image is part of the category link to its catalogue. */
+.digital-category-card { justify-content: flex-start; }
+.digital-category-image {
+  flex: 0 0 76px;
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: .65rem;
+  background: #EAF6FC;
+}
+.digital-category-copy { flex: 1 1 auto; }
+.digital-category-action { margin-left: auto; }
+.digital-catalog-tagline {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+@media (max-width: 420px) {
+  .digital-category-image { flex-basis: 64px; width: 64px; height: 64px; }
+}
