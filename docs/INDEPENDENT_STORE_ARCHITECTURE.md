@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build an independent Danair's Cozy Living store where the website and installable app share one central commerce system. Shopify may be temporary or optional, but the store must not depend on Shopify as its permanent foundation.
+Build an independent Danair's Cozy Living store where the website and installable app share one central commerce system, with no dependency on an external storefront platform.
 
 ## Main components
 
