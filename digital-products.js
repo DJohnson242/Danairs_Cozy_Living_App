@@ -10,16 +10,6 @@ function showCategoryMessage(message) {
   categoryContainer.replaceChildren(paragraph);
 }
 
-function safeImageUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return "";
-  try {
-    const url = new URL(value, window.location.href);
-    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
 function renderCategory(category) {
   const products = Array.isArray(category.products) ? category.products : [];
   const hasActiveDigitalProduct = products.some((product) =>
@@ -62,7 +52,7 @@ async function loadCategories() {
   try {
     const { data, error } = await client
       .from("categories")
-      .select("id, name, slug, description, category_image_url, sort_order, products!inner(id, name, slug, description, product_type, status)")
+      .select("id, name, slug, description, sort_order, products!inner(id, name, slug, description, product_type, status)")
       .eq("is_active", true)
       .eq("products.product_type", "digital")
       .eq("products.status", "active")
