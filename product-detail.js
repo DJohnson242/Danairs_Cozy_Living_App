@@ -63,6 +63,7 @@ function renderProduct(product) {
   const title = document.querySelector("#product-title");
   const subtitle = document.querySelector("#product-subtitle");
   if (title) title.textContent = product.name || "Digital Product";
+  document.title = (product.name || "Digital Product") + " | Danair’s Cozy Living";
   if (subtitle) subtitle.textContent = product.description || "A thoughtful digital creation from Danair’s Cozy Living.";
 
   const images = Array.isArray(product.image_urls)
