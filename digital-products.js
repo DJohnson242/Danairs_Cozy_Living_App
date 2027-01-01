@@ -16,9 +16,10 @@ function isDigitalCategory(category) {
     product && product.status === "active" && product.product_type === "digital"
   );
   const name = String(category.name || "").toLowerCase();
-  // Keep the agreed category headings visible even before their first item is added.
-  const isApprovedHeading = name.includes("calendar") || name.includes("artwork");
-  return hasDigitalProducts || isApprovedHeading;
+  // Keep the approved digital category headings visible, including collections
+  // that are waiting for their first product.
+  const isApprovedDigitalHeading = /calendar|planner|artwork|wedding|party|invite|audio|printable|book/.test(name);
+  return hasDigitalProducts || isApprovedDigitalHeading;
 }
 
 function renderCategory(category) {
@@ -26,6 +27,16 @@ function renderCategory(category) {
   link.className = "digital-category-card";
   link.href = "./digital-catalog.html?category=" + encodeURIComponent(category.slug);
   link.setAttribute("aria-label", "Explore " + category.name);
+
+  const imageUrl = safeImageUrl(category.category_image_url);
+  if (imageUrl) {
+    const image = document.createElement("img");
+    image.className = "digital-category-image";
+    image.src = imageUrl;
+    image.alt = "";
+    image.loading = "lazy";
+    link.append(image);
+  }
 
   const content = document.createElement("div");
   content.className = "digital-category-copy";
@@ -45,6 +56,16 @@ function renderCategory(category) {
   return link;
 }
 
+function safeImageUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try {
+    const url = new URL(value, window.location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 async function loadCategories() {
   if (!categoryContainer) return;
   const client = window.danairsSupabase;
@@ -58,7 +79,7 @@ async function loadCategories() {
     // category headings remain visible when a collection currently has no products.
     const { data, error } = await client
       .from("categories")
-      .select("id, name, slug, description, sort_order, products(id, name, slug, description, product_type, status)")
+      .select("id, name, slug, description, category_image_url, sort_order, products(id, name, slug, description, product_type, status)")
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
 
