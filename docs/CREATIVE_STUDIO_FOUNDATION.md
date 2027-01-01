@@ -1,34 +1,28 @@
-# Danair's Cozy Living — Creative Studio Foundation
+# Creative Studio — architecture and MVP
+## Approved direction
+A first-party, full editor workspace within Danair's Cozy Living, with local drafts and private account-backed cloud storage. It remains separate from the customer catalogue; no design is published automatically.
 
-## Purpose
-Build a first-party, mobile-first design workspace inside the Danair's Cozy Living application. The studio is intended to reduce dependence on third-party design applications by giving the brand its own original layouts, editing tools, product drafts, and export workflow.
+## Architecture
+- Mobile-first HTML/CSS/JavaScript editor with SVG rendering.
+- Versioned JSON project document: project metadata, ordered pages, page size/background, and editable text/shape/image elements.
+- Editing: add/select/drag elements; edit text, size, colour, typeface and position; reorder/delete layers; add, duplicate, delete and switch pages.
+- Local persistence: versioned JSON in browser localStorage, independent of login.
+- Private cloud persistence: existing Supabase Auth session and owner-scoped RLS table. Cloud use begins only after migration is applied.
+- Export: current page as SVG/PNG; browser print workflow for multi-page PDF.
+- Product handoff remains a separate owner-approved future phase.
 
-## Principles
-- Original brand-owned layouts and vector artwork; do not depend on third-party stock templates.
-- Preserve the approved coastal brand direction and colours.
-- Phone-first interface with accessible controls.
-- Keep the studio separate from customer-facing catalogue administration.
-- Do not publish a design automatically; the owner reviews and approves every product.
-- Never include artwork, fonts, or other assets unless the brand owns them or has the required licence.
-- Keep private product source files and customer downloads out of public GitHub assets.
+## Security
+Frontend uses only the existing Supabase publishable key/session. No service-role key or private credential is introduced. RLS checks auth.uid() against owner_id for all operations. Local storage is not a backup and can be cleared by the browser. Images are embedded as data URLs, limited to 1.2 MB each; move assets to a private Storage bucket with owner-scoped policies before scaling. Do not store customer files, payment details or paid downloads in public assets.
 
-## First prototype
-The initial Creative Studio page provides four starting layout labels: planner cover, calendar cover, invitation, and printable art. It includes editable heading, subtitle, supporting message, page size, and accent colour; a live SVG preview; optional local image placement for preview and print; saving and restoring a text/layout draft in the current browser's local storage; SVG export; and browser print-to-PDF.
+## Implemented MVP
+Four starter layouts; text, shapes and image elements; multi-page management; layer selection/reordering/deletion; drag positioning; element properties; page sizes/background; local save/restore; private cloud save/open; SVG/PNG export; print-to-PDF; responsive mobile layout.
 
-This is a local-first prototype. Drafts are not synced to an account or cloud storage. Uploaded images are not persisted in the draft and are not embedded in the initial SVG export. The browser print-to-PDF workflow depends on the user's browser/device.
+## Remaining hardening
+1. Apply migration and test cloud RLS with two separate accounts.
+2. Move image binaries to private Storage with signed URLs.
+3. Add autosave conflict handling, cloud delete/rename UI, undo/redo, zoom, guides, crop/resize handles and richer templates.
+4. Test A4, Letter and square print output on Android and desktop.
+5. Add automated tests and security review before merge/deployment.
 
-## Next development phases
-1. Validate this prototype on Android and desktop; correct print sizing for A4, US Letter, and square output.
-2. Add a multi-page document model and page manager.
-3. Add a controlled library for original shapes, illustrations, colour palettes, and typography.
-4. Add a reusable template system and reusable page components.
-5. Add export checks, bleed/margins, print-safe settings, and accessible PDF output.
-6. Add authenticated private draft storage only after the storage access model and account permissions are tested.
-7. Add owner-controlled product records and an explicit review/publish workflow that connects to the existing catalogue.
-8. Add customer digital delivery only after payment verification and protected storage are implemented.
-
-## Security and ownership boundaries
-The editor runs client-side and must treat all browser code as public. Do not add service-role keys, private tokens, payment data, or customer information to frontend code. Local drafts remain on the device/browser profile and may be lost if browser data is cleared. Never expose unreleased paid product files through a public URL. A product may appear in the live catalogue only after explicit owner approval and the existing secure commerce requirements are met.
-
-## Current status
-The first prototype is a standalone page in the feature branch feature/creative-studio-foundation. It does not alter the existing storefront navigation, catalogue, Supabase schema, or production branch. It is not yet merged or deployed.
+## Release boundary
+This work remains on feature/creative-studio-foundation. It is not merged or deployed and does not change the storefront or catalogue.
