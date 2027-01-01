@@ -257,11 +257,16 @@ function renderProduct(product) {
   addButton.textContent = "Add to Cart";
   addButton.addEventListener("click", () => addProductToCart(product));
 
+  const cartLink = document.createElement("a");
+  cartLink.className = "cart-action digital-product-cart-link";
+  cartLink.href = "./cart.html";
+  cartLink.textContent = "View Cart / Continue";
+
   const checkoutNote = document.createElement("p");
   checkoutNote.className = "cart-note";
-  checkoutNote.textContent = "You can add this product to your app cart. Online payment and automatic PDF delivery are not connected yet.";
+  checkoutNote.textContent = "Add this product to your cart, then continue to your cart. Online payment and automatic digital delivery are not yet connected.";
 
-  content.append(price, addButton, checkoutNote);
+  content.append(price, addButton, cartLink, checkoutNote);
   detailContainer.replaceChildren(gallery, content);
 }
 
