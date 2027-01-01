@@ -2157,50 +2157,54 @@ a, summary { -webkit-tap-highlight-color: transparent; }
 /* Digital catalogue system: category cards lead to dedicated product grids. */
 .digital-category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
   margin-top: 1.25rem;
 }
 .digital-category-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  overflow: hidden;
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: .85rem;
   background: #fff;
   color: var(--deep-blue);
   text-align: left;
   text-decoration: none;
-  box-shadow: 0 5px 18px rgba(23,74,112,.07);
-  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: 0 3px 12px rgba(23,74,112,.06);
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
 .digital-category-card:hover,
 .digital-category-card:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 9px 24px rgba(23,74,112,.12);
+  border-color: #0B4F50;
+  box-shadow: 0 7px 18px rgba(23,74,112,.1);
 }
-.digital-category-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  padding: .6rem;
-  background: #fff;
-}
-.digital-category-copy { padding: 1rem 1.1rem 1.15rem; }
+.digital-category-copy { min-width: 0; }
 .digital-category-copy h2 {
-  margin: 0 0 .45rem;
+  margin: 0 0 .35rem;
   color: var(--deep-blue);
-  font: 700 1.25rem/1.25 Georgia, serif;
+  font: 700 1.08rem/1.25 Georgia, serif;
 }
 .digital-category-copy p {
-  margin: 0 0 .8rem;
+  margin: 0;
   color: var(--ink);
-  font: .94rem/1.45 Georgia, serif;
+  font: .82rem/1.35 Georgia, serif;
 }
 .digital-category-action {
+  flex: 0 0 auto;
   color: #0B4F50;
-  font: 700 .88rem Arial, sans-serif;
+  font: 700 .78rem Arial, sans-serif;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .digital-category-grid { gap: .55rem; }
+  .digital-category-card { min-height: 82px; padding: .75rem; }
+  .digital-category-copy h2 { font-size: .98rem; }
+  .digital-category-copy p { font-size: .76rem; }
+  .digital-category-action { font-size: .7rem; }
 }
 .digital-catalog-grid {
   display: grid;
