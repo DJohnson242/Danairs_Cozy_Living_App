@@ -6,7 +6,7 @@ const APP_SHELL = [
   "./contact.html",
   "./message.html",
   "./e-gift-cards.html",
-  "./styles.css?v=57",
+  "./styles.css?v=65",
   "./app.js",
   "./Join%20our%20little%20coastal%20community._20261231_002837_0000.pdf",
   "./Join%20our%20little%20coastal%20community._20261231_084548_0000.png?v=58",
